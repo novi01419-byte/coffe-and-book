@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="footer.css">
+<link rel="stylesheet" href="page-animations.css">
+<script src="page-animations.js" defer></script>
+<title>Keranjang - Coffee & Book</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo">☕ Coffee <span>& Book</span></a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="menu.html">Menu</a>
+    <a href="artikel.html">Artikel</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="cart.html" class="cart-link">🛒 Keranjang (<span class="cart-count">0</span>)</a>
+  </nav>
+</header>
+
+<section class="page-title">
+  <h1>Shopping <i>Cart</i></h1>
+  <p>Periksa pesanan favoritmu sebelum checkout.</p>
+</section>
+
+<section class="cart-section">
+
+  <div id="cart-items"></div>
+
+  <div class="cart-summary">
+    <h2>Ringkasan Pesanan</h2>
+
+    <p>Subtotal:
+      <strong id="subtotal">Rp0</strong>
+    </p>
+
+    <label>Metode Pemesanan</label>
+    <select id="order-type">
+      <option value="Offline - Makan di tempat / ambil sendiri">
+        Offline - Makan di tempat / ambil sendiri
+      </option>
+      <option value="Online - Pesan melalui WhatsApp">
+        Online - Pesan melalui WhatsApp
+      </option>
+    </select>
+
+    <label>Nama Pemesan</label>
+    <input type="text" id="customer-name" placeholder="Masukkan nama">
+
+    <label>Alamat / Catatan</label>
+    <textarea id="customer-address" placeholder="Masukkan alamat atau catatan pesanan"></textarea>
+
+    <button class="btn" onclick="checkout()">
+      Checkout via WhatsApp
+    </button>
+
+    <a href="menu.html" class="continue">← Lanjut Belanja</a>
+  </div>
+
+</section>
+
+<footer class="site-footer">
+  <div class="site-footer-main">
+    <div class="site-footer-brand">
+      <a class="site-footer-logo" href="index.html">Coffee <span>&amp; Book</span></a>
+      <p>Sip Your Coffee, Enjoy Your Story.</p>
+      <p class="site-footer-note">Ruang hangat untuk kopi, bacaan, dan cerita.</p>
+    </div>
+    <nav class="site-footer-nav" aria-label="Navigasi footer">
+      <h3>Jelajahi</h3>
+      <a href="index.html">Beranda</a>
+      <a href="about.html">Tentang Kami</a>
+      <a href="menu.html">Menu</a>
+      <a href="artikel.html">Artikel</a>
+      <a href="contact.html">Kontak</a>
+    </nav>
+    <div class="site-footer-contact">
+      <h3>Hubungi &amp; Ikuti</h3>
+      <p>Ada pertanyaan atau ingin melihat kabar terbaru kami?</p>
+      <div class="site-footer-contact-links">
+        <a class="site-footer-contact-link" href="https://wa.me/6285281585181" target="_blank" rel="noopener noreferrer">WhatsApp <span>0852-8158-5181</span></a>
+        <a class="site-footer-contact-link" href="https://www.instagram.com/coffeeandbook.id/" target="_blank" rel="noopener noreferrer">Instagram <span>@coffeeandbook.id</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="site-footer-bottom">
+    <span>&copy; 2026 Coffee &amp; Book. Semua hak dilindungi.</span>
+    <span>Sip Your Coffee, Enjoy Your Story.</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

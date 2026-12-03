@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="footer.css">
+<link rel="stylesheet" href="page-animations.css">
+<script src="page-animations.js" defer></script>
+<title>Menu - Coffee & Book</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  :root {
+    --brown: #493326;
+    --light-brown: #9b7653;
+    --cream: #eee3d3;
+    --bg: #faf7f1;
+    --white: #fffdf9;
+    --border: #e6dccb;
+  }
+
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--brown);
+    line-height: 1.65;
+  }
+
+  header {
+    background: var(--brown);
+    color: #fff;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 24px;
+    font-weight: bold;
+    color: #fff;
+    text-decoration: none;
+  }
+
+  .logo span {
+    color: #e4c6a3;
+  }
+
+  nav {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  nav a {
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 13px;
+    font-weight: bold;
+  }
+
+  nav a:hover {
+    color: #e4c6a3;
+  }
+
+  .cart-link {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #fff;
+    padding: 8px 15px;
+    border-radius: 25px;
+  }
+
+  .page-title {
+    text-align: center;
+    padding: 64px 20px 42px;
+    background: #f6efe4;
+  }
+
+  .subtitle {
+    letter-spacing: 3px;
+    font-size: 11px;
+    font-weight: bold;
+    color: var(--light-brown);
+    text-transform: uppercase;
+  }
+
+  .page-title h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 48px;
+    color: var(--brown);
+    margin: 12px 0;
+  }
+
+  .page-title h1 i,
+  .menu-intro h2 i {
+    color: var(--light-brown);
+  }
+
+  .section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 45px 6% 70px;
+  }
+
+  .sub-menu-tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 24px 0;
+  }
+
+  .sub-tab {
+    border: 1px solid #d9c5ae;
+    background: #fff;
+    color: var(--brown);
+    padding: 11px 24px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .sub-tab.active {
+    background: var(--brown);
+    color: #fff;
+    border-color: var(--brown);
+  }
+
+  .main-panel,
+  .sub-panel {
+    display: none;
+  }
+
+  .main-panel.active,
+  .sub-panel.active {
+    display: block;
+  }
+
+  .menu-intro {
+    text-align: center;
+    margin: 24px 0 18px;
+  }
+
+  .menu-intro h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 36px;
+    margin: 8px 0;
+  }
+
+  .sub-panel h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 24px;
+    margin: 24px 0 14px;
+    color: var(--brown);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+  }
+
+  .products {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: 16px;
+  }
+
+  .product-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .product-card img {
+    width: 100%;
+    height: 185px;
+    object-fit: cover;
+    display: block;
+    background: #eadfce;
+  }
+
+  .product-info {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .product-info h4 {
+    font-size: 16px;
+    margin-bottom: 6px;
+    color: var(--brown);
+  }
+
+  .product-info p {
+    font-size: 12.5px;
+    color: #756458;
+    flex: 1;
+  }
+
+  .photo-credits {
+    max-width: 1200px;
+    margin: 0 auto 30px;
+    padding: 0 6%;
+    color: #756458;
+    font-size: 12px;
+  }
+
+  .photo-credits summary {
+    color: var(--brown);
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+  .photo-credits-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 8px 20px;
+    margin-top: 12px;
+  }
+
+  .photo-credits-list p {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .photo-credits-list a {
+    color: var(--light-brown);
+  }
+
+  .price {
+    color: var(--light-brown);
+    font-weight: bold;
+    margin: 10px 0;
+    font-size: 15px;
+  }
+
+  .btn {
+    background: var(--brown);
+    color: #fff;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+    width: 100%;
+  }
+
+  .btn:hover {
+    background: var(--light-brown);
+  }
+
+  footer {
+    background: #33231b;
+    color: #fff;
+    text-align: center;
+    padding: 36px 20px;
+  }
+
+  footer p {
+    color: #d8c6b5;
+    font-size: 13px;
+  }
+
+  @media (max-width: 900px) {
+    .products {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 560px) {
+    .products {
+      grid-template-columns: 1fr;
+    }
+    .page-title h1 {
+      font-size: 36px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo">☕ Coffee <span>&amp; Book</span></a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="menu.html">Menu</a>
+    <a href="artikel.html">Artikel</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="cart.html" class="cart-link">
+      🛒 Keranjang (<span class="cart-count">0</span>)
+    </a>
+  </nav>
+</header>
+
+<section class="page-title">
+  <p class="subtitle">A PERFECT TASTE FOR EVERY MOMENT</p>
+  <h1>Our <i>Menu</i></h1>
+  <p>Temukan kopi dan hidangan favoritmu bersama Coffee &amp; Book.</p>
+</section>
+
+<section class="section">
+  <div class="main-panel active" id="coffee">
+    <div class="menu-intro">
+      <p class="subtitle">FRESHLY BREWED AND MADE FOR YOU</p>
+      <h2>Explore Our <i>Menu</i></h2>
+      <p>Pilih kategori menu yang ingin kamu nikmati.</p>
+    </div>
+
+    <div class="sub-menu-tabs">
+      <button type="button" class="sub-tab active" data-target="coffee-list">Kopi</button>
+      <button type="button" class="sub-tab" data-target="noncoffee-list">Non-Kopi</button>
+      <button type="button" class="sub-tab" data-target="sweet-list">Makanan Manis</button>
+      <button type="button" class="sub-tab" data-target="savory-list">Makanan Asin</button>
+    </div>
+
+    <div class="sub-panel active" id="coffee-list">
+      <h3>Menu Kopi</h3>
+      <div class="products" id="coffee-menu"></div>
+    </div>
+
+    <div class="sub-panel" id="noncoffee-list">
+      <h3>Menu Non-Kopi</h3>
+      <div class="products" id="noncoffee-menu"></div>
+    </div>
+
+    <div class="sub-panel" id="sweet-list">
+      <h3>Makanan Manis</h3>
+      <div class="products" id="sweet-menu"></div>
+    </div>
+
+    <div class="sub-panel" id="savory-list">
+      <h3>Makanan Asin</h3>
+      <div class="products" id="savory-menu"></div>
+    </div>
+  </div>
+
+</section>
+
+<details class="photo-credits">
+  <summary>Kredit foto produk</summary>
+  <div class="photo-credits-list" id="photo-credits-list"></div>
+</details>
+
+<footer class="site-footer">
+  <div class="site-footer-main">
+    <div class="site-footer-brand">
+      <a class="site-footer-logo" href="index.html">Coffee <span>&amp; Book</span></a>
+      <p>Sip Your Coffee, Enjoy Your Story.</p>
+      <p class="site-footer-note">Ruang hangat untuk kopi, bacaan, dan cerita.</p>
+    </div>
+    <nav class="site-footer-nav" aria-label="Navigasi footer">
+      <h3>Jelajahi</h3>
+      <a href="index.html">Beranda</a>
+      <a href="about.html">Tentang Kami</a>
+      <a href="menu.html">Menu</a>
+      <a href="artikel.html">Artikel</a>
+      <a href="contact.html">Kontak</a>
+    </nav>
+    <div class="site-footer-contact">
+      <h3>Hubungi &amp; Ikuti</h3>
+      <p>Ada pertanyaan atau ingin melihat kabar terbaru kami?</p>
+      <div class="site-footer-contact-links">
+        <a class="site-footer-contact-link" href="https://wa.me/6285281585181" target="_blank" rel="noopener noreferrer">WhatsApp <span>0852-8158-5181</span></a>
+        <a class="site-footer-contact-link" href="https://www.instagram.com/coffeeandbook.id/" target="_blank" rel="noopener noreferrer">Instagram <span>@coffeeandbook.id</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="site-footer-bottom">
+    <span>&copy; 2026 Coffee &amp; Book. Semua hak dilindungi.</span>
+    <span>Sip Your Coffee, Enjoy Your Story.</span>
+  </div>
+</footer>
+
+<script src="image/menu-product-images.js"></script>
+<script>
+  const DATA_MENU = {
+    coffee: [
+      { id: "k1", name: "Kopi Susu Gula Aren", desc: "Kopi susu hangat manis gula aren untuk teman baca.", price: 22000, img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80" },
+      { id: "k2", name: "Caffè Latte", desc: "Espresso lembut dengan susu hangat.", price: 24000, img: "https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=600&q=80" },
+      { id: "k3", name: "Espresso", desc: "Shot kopi murni dengan aroma sangrai kuat.", price: 18000, img: "https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=600&q=80" },
+      { id: "k4", name: "Cappuccino", desc: "Kopi dan busa susu tebal yang pas buat bersantai.", price: 23000, img: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=600&q=80" },
+      { id: "k5", name: "Flat White", desc: "Espresso dengan susu steamed lembut dan rasa kopi seimbang.", price: 25000, img: "https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=600&q=80" },
+      { id: "k6", name: "Americano", desc: "Espresso dengan tambahan air panas, ringan dan aromatik.", price: 18000, img: "https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=600&q=80" },
+      { id: "k7", name: "Caffè Mocha", desc: "Perpaduan espresso, susu, dan cokelat yang nikmat.", price: 27000, img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80" },
+      { id: "k8", name: "Caramel Macchiato", desc: "Espresso dan susu dengan sentuhan saus karamel manis.", price: 28000, img: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=600&q=80" },
+      { id: "k9", name: "Vanilla Latte", desc: "Latte lembut dengan aroma vanilla yang harum.", price: 27000, img: "https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=600&q=80" },
+      { id: "k10", name: "Hazelnut Latte", desc: "Espresso dan susu dengan rasa kacang hazelnut.", price: 27000, img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80" },
+      { id: "k11", name: "Kopi Tubruk", desc: "Kopi hitam tradisional dengan aroma dan rasa yang kuat.", price: 16000, img: "https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=600&q=80" },
+      { id: "k12", name: "Cold Brew", desc: "Kopi seduh dingin dengan rasa halus dan menyegarkan.", price: 25000, img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80" },
+      { id: "k13", name: "Affogato", desc: "Espresso panas yang disajikan bersama es krim vanilla.", price: 29000, img: "https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=600&q=80" },
+      { id: "k14", name: "Kopi Susu Pandan", desc: "Kopi susu creamy dengan aroma pandan yang khas.", price: 24000, img: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=600&q=80" },
+      { id: "k15", name: "Espresso Tonic", desc: "Espresso dengan tonic segar untuk sensasi kopi yang unik.", price: 26000, img: "https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=600&q=80" }
+    ],
+    noncoffee: [
+      { id: "nk1", name: "Matcha Latte", desc: "Minuman teh hijau susu yang creamy.", price: 25000, img: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=600&q=80" },
+      { id: "nk2", name: "Dark Chocolate", desc: "Cokelat pekat hangat untuk menemani membaca.", price: 24000, img: "https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=600&q=80" },
+      { id: "nk3", name: "Red Velvet Latte", desc: "Minuman red velvet lembut dan manis pas.", price: 24000, img: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=600&q=80" },
+      { id: "nk4", name: "Lemon Tea", desc: "Teh segar dengan perasan lemon.", price: 19000, img: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=600&q=80" },
+      { id: "nk5", name: "Strawberry Milk", desc: "Susu segar dengan rasa stroberi yang manis dan lembut.", price: 23000, img: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=600&q=80" },
+      { id: "nk6", name: "Taro Latte", desc: "Minuman susu taro creamy dengan rasa manis yang pas.", price: 25000, img: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=600&q=80" },
+      { id: "nk7", name: "Mint Chocolate", desc: "Cokelat susu dengan sentuhan mint yang menyegarkan.", price: 26000, img: "https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=600&q=80" },
+      { id: "nk8", name: "Chai Latte", desc: "Teh rempah hangat dengan susu yang lembut.", price: 24000, img: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=600&q=80" },
+      { id: "nk9", name: "Honey Lemon", desc: "Perpaduan lemon segar dan madu yang menenangkan.", price: 21000, img: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=600&q=80" },
+      { id: "nk10", name: "Lychee Tea", desc: "Teh dingin dengan rasa leci yang harum dan segar.", price: 22000, img: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=600&q=80" },
+      { id: "nk11", name: "Mango Yakult", desc: "Minuman mangga segar dengan rasa asam manis Yakult.", price: 24000, img: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=600&q=80" },
+      { id: "nk12", name: "Thai Tea", desc: "Teh Thailand creamy dengan rasa manis yang khas.", price: 23000, img: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=600&q=80" },
+      { id: "nk13", name: "Vanilla Milk", desc: "Susu dingin lembut dengan aroma vanilla.", price: 20000, img: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=600&q=80" },
+      { id: "nk14", name: "Peach Tea", desc: "Teh dingin dengan rasa buah persik yang ringan.", price: 22000, img: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=600&q=80" },
+      { id: "nk15", name: "Coconut Milkshake", desc: "Minuman kelapa dingin yang creamy dan menyegarkan.", price: 26000, img: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=600&q=80" }
+    ],
+    sweet: [
+      { id: "m1", name: "Classic Tiramisu", desc: "Dessert lembut dengan perpaduan kopi dan taburan cokelat.", price: 28000, img: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=600&q=80" },
+      { id: "m2", name: "Butter Croissant", desc: "Pastry berlapis yang renyah di luar dan lembut di dalam.", price: 20000, img: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80" },
+      { id: "m3", name: "Choco Fudge Cake", desc: "Kue cokelat lembut dengan rasa cokelat yang kaya.", price: 27000, img: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80" },
+      { id: "m4", name: "Cinnamon Roll", desc: "Roti gulung kayu manis yang manis dan harum.", price: 23000, img: "https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=600&q=80" },
+      { id: "m5", name: "Red Velvet Cake", desc: "Kue lembut berwarna merah dengan lapisan krim keju.", price: 28000, img: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80" },
+      { id: "m6", name: "Chocolate Brownies", desc: "Brownies cokelat padat dengan bagian atas yang renyah.", price: 22000, img: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80" },
+      { id: "m7", name: "New York Cheesecake", desc: "Cheesecake lembut dengan rasa keju yang kaya.", price: 30000, img: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=600&q=80" },
+      { id: "m8", name: "Chocolate Muffin", desc: "Muffin lembut dengan cokelat di setiap gigitan.", price: 18000, img: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80" },
+      { id: "m9", name: "Apple Pie", desc: "Pai renyah berisi apel manis dan aroma kayu manis.", price: 25000, img: "https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=600&q=80" },
+      { id: "m10", name: "Banana Bread", desc: "Roti pisang lembut dengan rasa manis alami.", price: 20000, img: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80" },
+      { id: "m11", name: "Panna Cotta", desc: "Dessert susu lembut dengan saus buah yang segar.", price: 26000, img: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=600&q=80" },
+      { id: "m12", name: "Choco Chip Cookie", desc: "Kukis renyah dengan potongan cokelat melimpah.", price: 15000, img: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80" },
+      { id: "m13", name: "Lemon Tart", desc: "Tart renyah dengan isian lemon manis dan sedikit asam.", price: 24000, img: "https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=600&q=80" },
+      { id: "m14", name: "Waffle with Honey", desc: "Waffle hangat dengan siraman madu manis.", price: 26000, img: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80" },
+      { id: "m15", name: "Strawberry Shortcake", desc: "Kue lembut dengan krim dan potongan stroberi.", price: 29000, img: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=600&q=80" }
+    ],
+    savory: [
+      { id: "a1", name: "Garlic Cheese Bread", desc: "Roti panggang gurih dengan bawang putih dan keju.", price: 22000, img: "image/garlic.jpg" },
+      { id: "a2", name: "French Fries", desc: "Kentang goreng renyah dengan rasa gurih.", price: 20000, img: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=600&q=80" },
+      { id: "a3", name: "Savory Puff Pastry", desc: "Pastry asin berlapis dengan tekstur renyah.", price: 25000, img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80" },
+      { id: "a4", name: "Cheesy Toast", desc: "Roti panggang hangat dengan taburan keju gurih.", price: 21000, img: "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=600&q=80" },
+      { id: "a5", name: "Chicken Sandwich", desc: "Roti isi ayam, sayuran segar, dan saus gurih.", price: 30000, img: "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=600&q=80" },
+      { id: "a6", name: "Tuna Melt", desc: "Roti panggang berisi tuna dan keju leleh.", price: 32000, img: "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=600&q=80" },
+      { id: "a7", name: "Chicken Croissant", desc: "Croissant renyah dengan isian ayam gurih.", price: 28000, img: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80" },
+      { id: "a8", name: "Sausage Roll", desc: "Pastry panggang berisi sosis dengan lapisan renyah.", price: 24000, img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80" },
+      { id: "a9", name: "Onion Rings", desc: "Irisan bawang berlapis tepung renyah untuk camilan.", price: 18000, img: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=600&q=80" },
+      { id: "a10", name: "Chicken Nuggets", desc: "Potongan ayam renyah yang disajikan hangat.", price: 22000, img: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=600&q=80" },
+      { id: "a11", name: "Mushroom Toast", desc: "Roti panggang dengan tumisan jamur gurih.", price: 25000, img: "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=600&q=80" },
+      { id: "a12", name: "Mini Beef Pie", desc: "Pai gurih berisi daging sapi berbumbu.", price: 27000, img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80" },
+      { id: "a13", name: "Vegetable Spring Roll", desc: "Lumpia sayur renyah dengan isian sayuran pilihan.", price: 20000, img: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=600&q=80" },
+      { id: "a14", name: "Margherita Toast", desc: "Roti panggang dengan tomat, keju, dan daun basil.", price: 26000, img: "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=600&q=80" },
+      { id: "a15", name: "Chicken Quesadilla", desc: "Tortilla panggang isi ayam dan keju yang gurih.", price: 30000, img: "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=600&q=80" }
+    ]
+  };
+
+  const PRODUCT_IMAGES = window.COFFEE_BOOK_PRODUCT_IMAGES;
+  if (!PRODUCT_IMAGES) throw new Error("Foto produk tidak dapat dimuat.");
+  Object.values(DATA_MENU).forEach(daftar => {
+    daftar.forEach(item => {
+      const photo = PRODUCT_IMAGES[item.id];
+      if (!photo) throw new Error(`Foto tidak tersedia untuk ${item.name}.`);
+      item.img = photo.url;
+      item.photo = photo;
+    });
+  });
+
+  let keranjang = JSON.parse(localStorage.getItem("cb_keranjang_tes") || "[]");
+
+  function rp(n) {
+    return "Rp" + Number(n || 0).toLocaleString("id-ID");
+  }
+
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, character => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[character]);
+  }
+
+  function renderProduk(idTarget, daftar) {
+    const el = document.getElementById(idTarget);
+    if (!el) return;
+    el.innerHTML = daftar.map(item => `
+      <article class="product-card">
+        <img src="${item.img}" alt="${item.name}">
+        <div class="product-info">
+          <h4>${item.name}</h4>
+          <p>${item.desc}</p>
+          <div class="price">${rp(item.price)}</div>
+          <button type="button" class="btn" onclick="tambahItem('${item.id}')">Tambah ke Keranjang</button>
+        </div>
+      </article>
+    `).join("");
+  }
+
+  function renderKreditFoto() {
+    const creditsEl = document.getElementById("photo-credits-list");
+    if (!creditsEl) return;
+    creditsEl.innerHTML = Object.values(DATA_MENU).flat().map(item => {
+      const photo = item.photo;
+      const license = photo.licenseUrl
+        ? `<a href="${escapeHtml(photo.licenseUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(photo.license)}</a>`
+        : escapeHtml(photo.license);
+      return `<p><strong>${escapeHtml(item.name)}</strong> — <a href="${escapeHtml(photo.source)}" target="_blank" rel="noopener noreferrer">${escapeHtml(photo.title)}</a> — ${escapeHtml(photo.author)} (${license})</p>`;
+    }).join("");
+  }
+
+  function cariItem(id) {
+    return Object.values(DATA_MENU).flat().find(x => x.id === id);
+  }
+
+  function simpanDanRenderKeranjang() {
+    localStorage.setItem("cb_keranjang_tes", JSON.stringify(keranjang));
+    const totalQty = keranjang.reduce((a, b) => a + b.qty, 0);
+    document.querySelectorAll(".cart-count").forEach(s => s.textContent = totalQty);
+  }
+
+  function tambahItem(id) {
+    const produk = cariItem(id);
+    if (!produk) return;
+    const ada = keranjang.find(x => x.id === id);
+    if (ada) ada.qty += 1;
+    else keranjang.push({ ...produk, qty: 1 });
+    simpanDanRenderKeranjang();
+  }
+
+  document.querySelectorAll(".sub-menu-tabs").forEach(group => {
+    group.querySelectorAll(".sub-tab").forEach(btn => {
+      btn.addEventListener("click", function () {
+        const panel = group.closest(".main-panel");
+        group.querySelectorAll(".sub-tab").forEach(b => b.classList.remove("active"));
+        panel?.querySelectorAll(".sub-panel").forEach(p => p.classList.remove("active"));
+        this.classList.add("active");
+        document.getElementById(this.dataset.target)?.classList.add("active");
+      });
+    });
+  });
+
+  renderProduk("coffee-menu", DATA_MENU.coffee);
+  renderProduk("noncoffee-menu", DATA_MENU.noncoffee);
+  renderProduk("sweet-menu", DATA_MENU.sweet);
+  renderProduk("savory-menu", DATA_MENU.savory);
+  renderKreditFoto();
+  simpanDanRenderKeranjang();
+</script>
+</body>
+</html>

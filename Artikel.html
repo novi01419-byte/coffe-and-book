@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="footer.css">
+<link rel="stylesheet" href="page-animations.css">
+<script src="page-animations.js" defer></script>
+<title>Artikel - Coffee &amp; Book</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* PAKSA HEADER TETAP COKELAT DI HALAMAN ARTIKEL */
+  body > header {
+    background-color: #3b2417;
+    color: #ffffff;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(200, 157, 84, 0.3);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.14);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  body > header .logo {
+    color: #ffffff;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 25px;
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: -0.005em;
+    word-spacing: 0.01em;
+  }
+
+  body > header .logo span {
+    color: #f4d3a1;
+    font-style: italic;
+  }
+
+  body > header nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  body > header nav a {
+    color: rgba(255, 255, 255, 0.92);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 600;
+    transition: color 0.2s ease;
+  }
+
+  body > header nav a:hover,
+  body > header nav a.active-nav {
+    color: #f4d3a1;
+  }
+
+  body > header .cart-link {
+    background-color: #563a2b;
+    color: #ffffff;
+    padding: 9px 15px;
+    border-radius: 25px;
+    border: 1px solid rgba(200, 157, 84, 0.45);
+  }
+
+  body > header .cart-link:hover {
+    background-color: #8e674b;
+    color: #ffffff;
+  }
+
+  .journal-hero {
+    background: #f8f1e7;
+    border-bottom: 1px solid var(--border-sand, #e6dccb);
+    padding: 46px 8% 34px;
+  }
+
+  .journal-masthead {
+    max-width: 1200px;
+    margin: 0 auto;
+    border-top: 2px solid var(--brown, #493326);
+    border-bottom: 1px solid var(--brown, #493326);
+    padding: 18px 0;
+  }
+
+  .masthead-meta {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--light-brown, #9b7653);
+    margin-bottom: 10px;
+  }
+
+  .journal-masthead h1 {
+    font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+    font-size: 52px;
+    line-height: 1.05;
+    color: var(--brown, #493326);
+    margin-bottom: 8px;
+    letter-spacing: -0.015em;
+    word-spacing: 0.01em;
+  }
+
+  .journal-masthead h1 i {
+    font-style: italic;
+    color: var(--light-brown, #9b7653);
+  }
+
+  .masthead-sub {
+    font-size: 14px;
+    color: #756458;
+    letter-spacing: -0.005em;
+    word-spacing: 0.01em;
+  }
+
+  .newspaper-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 44px 8% 64px;
+  }
+
+  .lead-edition {
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr;
+    gap: 32px;
+    padding-bottom: 34px;
+    border-bottom: 1px solid var(--border-sand, #e6dccb);
+    align-items: start;
+  }
+
+  .lead-story img {
+    width: 100%;
+    height: 310px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid var(--border-sand, #e6dccb);
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .rubric-tag {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--light-brown, #9b7653);
+    margin-bottom: 6px;
+  }
+
+  .lead-story h2 {
+    font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+    font-size: 34px;
+    line-height: 1.15;
+    color: var(--brown, #493326);
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
+    word-spacing: 0.01em;
+  }
+
+  .dropcap::first-letter {
+    float: left;
+    font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+    font-size: 46px;
+    line-height: 0.88;
+    padding: 4px 8px 0 0;
+    font-weight: 700;
+    color: var(--brown, #493326);
+  }
+
+  .lead-story p {
+    font-size: 14px;
+    color: #5e4c40;
+    margin-bottom: 16px;
+  }
+
+  .side-briefs {
+    background: var(--white, #fffdf9);
+    border: 1px solid var(--border-sand, #e6dccb);
+    border-top: 3px solid var(--light-brown, #9b7653);
+    border-radius: 6px;
+    padding: 20px 22px;
+  }
+
+  .side-briefs-title {
+    font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+    font-size: 24px;
+    color: var(--brown, #493326);
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border-sand, #e6dccb);
+  }
+
+  .brief-item {
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+    border-bottom: 1px dashed var(--border-sand, #e6dccb);
+  }
+
+  .brief-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .brief-item h3 {
+    font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+    font-size: 21px;
+    line-height: 1.2;
+    color: var(--brown, #493326);
+    margin: 3px 0 6px;
+  }
+
+  .brief-item p {
+    font-size: 13px;
+    color: #756458;
+    margin-bottom: 8px;
+  }
+
+  .text-link {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--brown, #493326);
+    text-decoration: none;
+    border-bottom: 1px solid var(--light-brown, #9b7653);
+    padding-bottom: 1px;
+  }
+
+  .text-link:hover {
+    color: var(--light-brown, #9b7653);
+  }
+
+  .edition-section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin: 34px 0 20px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-sand, #e6dccb);
+  }
+
+  .edition-section-head h2 {
+    font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+    font-size: 30px;
+    color: var(--brown, #493326);
+  }
+
+  .edition-section-head span {
+    font-size: 12px;
+    color: var(--light-brown, #9b7653);
+    font-weight: 700;
+  }
+
+  .news-columns {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .news-col-card {
+    background: var(--white, #fffdf9);
+    border: 1px solid var(--border-sand, #e6dccb);
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .news-col-card img {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    display: block;
+    border-bottom: 1px solid var(--border-sand, #e6dccb);
+  }
+
+  .news-col-body {
+    padding: 16px 18px 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .news-col-body h3 {
+    font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+    font-size: 23px;
+    line-height: 1.2;
+    color: var(--brown, #493326);
+    margin: 4px 0 8px;
+  }
+
+  .news-col-body p {
+    font-size: 13px;
+    color: #756458;
+    flex: 1;
+    margin-bottom: 14px;
+  }
+
+  footer {
+    background: #25150c;
+    color: #fff;
+  }
+
+  footer p.footer-tagline {
+    color: #e6d0b8;
+    letter-spacing: -0.005em;
+    word-spacing: 0.01em;
+  }
+
+  @media (max-width: 900px) {
+    .lead-edition,
+    .news-columns {
+      grid-template-columns: 1fr;
+    }
+
+    .lead-story img {
+      height: 230px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    body > header {
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    body > header nav {
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .journal-masthead h1 {
+      font-size: 38px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo">☕ Coffee <span>&amp; Book</span></a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="menu.html">Menu</a>
+    <a href="artikel.html" class="active-nav">Artikel</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="cart.html" class="cart-link">🛒 Keranjang (<span class="cart-count">0</span>)</a>
+  </nav>
+</header>
+
+<section class="journal-hero">
+  <div class="journal-masthead">
+    <div class="masthead-meta">
+      <span>EDISI KOPI &amp; LITERASI</span>
+      <span>COFFEE &amp; BOOK JOURNAL</span>
+    </div>
+    <h1>Our <i>Journal</i></h1>
+    <p class="masthead-sub">Catatan harian seputar racikan kopi, kisah membaca buku, pasangan camilan, dan waktu santai.</p>
+  </div>
+</section>
+
+<main class="newspaper-wrap">
+  <div class="lead-edition">
+    <article class="lead-story">
+      <img
+        src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&amp;auto=format&amp;fit=crop&amp;q=80"
+        alt="Secangkir kopi hangat di atas meja kafe"
+      >
+      <span class="rubric-tag">LAPORAN UTAMA • KOPI &amp; SUASANA</span>
+      <h2>Mengenal Ragam Kopi dan Karakter Seduhannya</h2>
+      <p class="dropcap">
+        Dari espresso pekat yang berkarakter kuat hingga kopi susu gula aren yang lembut dan bersahabat, setiap racikan kopi punya irama rasa yang berbeda saat menemani lembar demi lembar bacaan di sore hari.
+      </p>
+      <a href="baca-artikel.html?id=kopi" class="btn">Baca Selengkapnya</a>
+    </article>
+
+    <aside class="side-briefs">
+      <h2 class="side-briefs-title">Rubrik Singkat</h2>
+
+      <article class="brief-item">
+        <span class="rubric-tag">LITERASI</span>
+        <h3>Manfaat Membaca Buku di Sela Hari</h3>
+        <p>Membantu menenangkan pikiran sekaligus memperkaya sudut pandang baru.</p>
+        <a href="baca-artikel.html?id=buku" class="text-link">Baca Selengkapnya →</a>
+      </article>
+
+      <article class="brief-item">
+        <span class="rubric-tag">GAYA HIDUP</span>
+        <h3>Menikmati Waktu Santai Tanpa Tergesa</h3>
+        <p>Menjadikan secangkir minuman hangat sebagai jeda nyaman dari rutinitas.</p>
+        <a href="baca-artikel.html?id=santai" class="text-link">Baca Selengkapnya →</a>
+      </article>
+
+      <article class="brief-item">
+        <span class="rubric-tag">NON-KOPI</span>
+        <h3>Pilihan Minuman Lembut Selain Kopi</h3>
+        <p>Matcha latte, dark chocolate, dan red velvet untuk teman baca yang ringan.</p>
+        <a href="baca-artikel.html?id=nonkopi" class="text-link">Baca Selengkapnya →</a>
+      </article>
+    </aside>
+  </div>
+
+  <div class="edition-section-head">
+    <h2>Kolom Pilihan Edisi Ini</h2>
+    <span>6 ARTIKEL</span>
+  </div>
+
+  <div class="news-columns">
+    <article class="news-col-card">
+      <img
+        src="https://images.unsplash.com/photo-1512820790803-83ca734da794?w=700&amp;auto=format&amp;fit=crop&amp;q=80"
+        alt="Buku terbuka di atas meja"
+      >
+      <div class="news-col-body">
+        <span class="rubric-tag">RUBRIK BUKU</span>
+        <h3>Manfaat Membaca Buku</h3>
+        <p>Membaca dapat menambah wawasan, melatih fokus, dan memberi inspirasi baru.</p>
+        <a href="baca-artikel.html?id=buku" class="btn">Baca Selengkapnya</a>
+      </div>
+    </article>
+
+    <article class="news-col-card">
+      <img
+        src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=700&amp;auto=format&amp;fit=crop&amp;q=80"
+        alt="Suasana ruang santai kafe"
+      >
+      <div class="news-col-body">
+        <span class="rubric-tag">RUANG BACA</span>
+        <h3>Menikmati Waktu Santai</h3>
+        <p>Menikmati waktu dengan kopi atau teh hangat di suasana yang tenang.</p>
+        <a href="baca-artikel.html?id=santai" class="btn">Baca Selengkapnya</a>
+      </div>
+    </article>
+
+    <article class="news-col-card">
+      <img
+        src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=700&amp;auto=format&amp;fit=crop&amp;q=80"
+        alt="Dessert manis pendamping kopi"
+      >
+      <div class="news-col-body">
+        <span class="rubric-tag">DESSERT MANIS</span>
+        <h3>Pasangan Manis untuk Secangkir Kopi</h3>
+        <p>Perpaduan tiramisu, butter croissant, dan kue cokelat yang pas menemani ngobrol.</p>
+        <a href="baca-artikel.html?id=manis" class="btn">Baca Selengkapnya</a>
+      </div>
+    </article>
+
+    <article class="news-col-card">
+      <img
+        src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=700&amp;auto=format&amp;fit=crop&amp;q=80"
+        alt="Roti dan camilan gurih asin"
+      >
+      <div class="news-col-body">
+        <span class="rubric-tag">DESSERT ASIN</span>
+        <h3>Camilan Asin Gurih Teman Membaca</h3>
+        <p>Pilihan gurih hangat seperti garlic cheese bread dan puff pastry untuk camilan santai.</p>
+        <a href="baca-artikel.html?id=asin" class="btn">Baca Selengkapnya</a>
+      </div>
+    </article>
+
+    <article class="news-col-card">
+      <img
+        src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=700&amp;auto=format&amp;fit=crop&amp;q=80"
+        alt="Minuman matcha latte"
+      >
+      <div class="news-col-body">
+        <span class="rubric-tag">NON-KOPI</span>
+        <h3>Alternatif Minuman Segar &amp; Creamy</h3>
+        <p>Cocok buat kamu yang ingin menikmati minuman nikmat tanpa kafein kopi.</p>
+        <a href="baca-artikel.html?id=nonkopi" class="btn">Baca Selengkapnya</a>
+      </div>
+    </article>
+
+    <article class="news-col-card">
+      <img
+        src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=700&amp;auto=format&amp;fit=crop&amp;q=80"
+        alt="Cangkir kopi hangat dan buku"
+      >
+      <div class="news-col-body">
+        <span class="rubric-tag">CERITA KAFE</span>
+        <h3>Membangun Kebiasaan Membaca Rutin</h3>
+        <p>Mulai dari beberapa halaman setiap hari sambil menikmati minuman favoritmu.</p>
+        <a href="baca-artikel.html?id=kebiasaan" class="btn">Baca Selengkapnya</a>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer-main">
+    <div class="site-footer-brand">
+      <a class="site-footer-logo" href="index.html">Coffee <span>&amp; Book</span></a>
+      <p>Sip Your Coffee, Enjoy Your Story.</p>
+      <p class="site-footer-note">Ruang hangat untuk kopi, bacaan, dan cerita.</p>
+    </div>
+    <nav class="site-footer-nav" aria-label="Navigasi footer">
+      <h3>Jelajahi</h3>
+      <a href="index.html">Beranda</a>
+      <a href="about.html">Tentang Kami</a>
+      <a href="menu.html">Menu</a>
+      <a href="artikel.html">Artikel</a>
+      <a href="contact.html">Kontak</a>
+    </nav>
+    <div class="site-footer-contact">
+      <h3>Hubungi &amp; Ikuti</h3>
+      <p>Ada pertanyaan atau ingin melihat kabar terbaru kami?</p>
+      <div class="site-footer-contact-links">
+        <a class="site-footer-contact-link" href="https://wa.me/6285281585181" target="_blank" rel="noopener noreferrer">WhatsApp <span>0852-8158-5181</span></a>
+        <a class="site-footer-contact-link" href="https://www.instagram.com/coffeeandbook.id/" target="_blank" rel="noopener noreferrer">Instagram <span>@coffeeandbook.id</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="site-footer-bottom">
+    <span>&copy; 2026 Coffee &amp; Book. Semua hak dilindungi.</span>
+    <span>Sip Your Coffee, Enjoy Your Story.</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

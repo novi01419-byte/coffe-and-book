@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="footer.css">
+<link rel="stylesheet" href="page-animations.css">
+<script src="page-animations.js" defer></script>
+<title>Contact Us — Coffee &amp; Book</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  header {
+    background: #3b2417;
+    color: #fff;
+    border-bottom: 1px solid rgba(200, 157, 84, 0.3);
+  }
+
+  .logo {
+    color: #fff;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 25px;
+    letter-spacing: -0.005em;
+    word-spacing: 0.01em;
+  }
+
+  .logo span {
+    color: #f4d3a1;
+    font-style: italic;
+  }
+
+  nav a {
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  nav a:hover,
+  nav a.active-link {
+    color: #f4d3a1;
+  }
+
+  .cart-link {
+    background: #563a2b;
+    color: #fff;
+  }
+
+  .cart-link:hover {
+    background: #8e674b;
+    color: #fff;
+  }
+
+  .page-title h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    letter-spacing: -0.015em;
+    word-spacing: 0.01em;
+  }
+
+  .contact {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 56px 6% 72px;
+    display: grid;
+    grid-template-columns: 0.95fr 1.25fr;
+    gap: 32px;
+    align-items: start;
+  }
+
+  .contact-info-card,
+  .contact-form-card {
+    background: #fffdfb;
+    border: 1px solid #e6d4c3;
+    border-radius: 14px;
+    padding: 28px;
+    box-shadow: 0 8px 22px rgba(59, 36, 23, 0.05);
+  }
+
+  .contact-info-card h2,
+  .contact-form-card h2 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 32px;
+    color: #3b2417;
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+    word-spacing: 0.01em;
+  }
+
+  .contact-lead {
+    font-size: 14px;
+    color: #755d4c;
+    margin-bottom: 20px;
+  }
+
+  .contact-item {
+    padding: 12px 0;
+    border-top: 1px dashed #e6d4c3;
+  }
+
+  .contact-item:first-of-type {
+    border-top: none;
+    padding-top: 0;
+  }
+
+  .contact-item h3 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 20px;
+    color: #3b2417;
+    margin-bottom: 2px;
+  }
+
+  .contact-item p {
+    font-size: 13.5px;
+    color: #755d4c;
+    margin: 0;
+  }
+
+  .contact-item a {
+    color: #8b5e3c;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .contact-item a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .contact-form-card label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #3b2417;
+    margin-top: 4px;
+  }
+
+  .form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .contact-form-card textarea {
+    min-height: 120px;
+    resize: vertical;
+  }
+
+  .form-status {
+    margin-top: 12px;
+    font-size: 13px;
+    color: #493326;
+    min-height: 20px;
+  }
+
+  footer {
+    background: #25150c;
+    color: #fff;
+  }
+
+  footer p {
+    color: #e6d0b8;
+    letter-spacing: -0.005em;
+    word-spacing: 0.01em;
+  }
+
+  @media (max-width: 900px) {
+    .contact {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .form-row-2 {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    .contact-info-card,
+    .contact-form-card {
+      padding: 20px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo">☕ Coffee <span>&amp; Book</span></a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="menu.html">Menu</a>
+    <a href="artikel.html">Artikel</a>
+    <a href="contact.html" class="active-link">Contact Us</a>
+    <a href="cart.html" class="cart-link">🛒 Keranjang (<span class="cart-count">0</span>)</a>
+  </nav>
+</header>
+
+<section class="page-title">
+  <p class="subtitle">HUBUNGI KAMI</p>
+  <h1>Contact <i>Us</i></h1>
+  <p>Punya pertanyaan menu, reservasi meja baca, kritik, atau saran? Kirim pesanmu di sini.</p>
+</section>
+
+<section class="contact">
+  <aside class="contact-info-card">
+    <h2>Let's Talk!</h2>
+    <p class="contact-lead">Tim kami siap membantu kebutuhan pesanan maupun kunjunganmu.</p>
+
+    <div class="contact-item">
+      <h3>WhatsApp</h3>
+      <p><a href="https://wa.me/6285281585181" target="_blank" rel="noopener noreferrer">0852-8158-5181</a></p>
+    </div>
+
+    <div class="contact-item">
+      <h3>Instagram</h3>
+      <p><a href="https://www.instagram.com/coffeeandbook.id/" target="_blank" rel="noopener noreferrer">@coffeeandbook.id</a></p>
+    </div>
+
+    <div class="contact-item">
+      <h3>Jam Operasional</h3>
+      <p>Senin – Minggu • 08.00 – 22.00 WIB</p>
+    </div>
+
+    <div class="contact-item">
+      <h3>Lokasi</h3>
+      <p>Jl. Kenangan Senja No. 12, Jatiroto</p>
+    </div>
+
+    <div style="margin-top: 18px;">
+      <a href="https://wa.me/6285281585181" target="_blank" rel="noopener noreferrer" class="btn">
+        Chat WhatsApp Langsung
+      </a>
+    </div>
+  </aside>
+
+  <form class="contact-form-card" id="feedback-form">
+    <h2>Kirim Pesan</h2>
+    <p class="contact-lead">Isi formulir di bawah ini, lalu pesan akan diteruskan ke WhatsApp kami.</p>
+
+    <div class="form-row-2">
+      <div>
+        <label for="feedback-name">Nama Lengkap</label>
+        <input type="text" id="feedback-name" placeholder="Nama kamu" required>
+      </div>
+      <div>
+        <label for="feedback-email">Email (Opsional)</label>
+        <input type="email" id="feedback-email" placeholder="nama@email.com">
+      </div>
+    </div>
+
+    <label for="feedback-type">Topik Pesan</label>
+    <select id="feedback-type">
+      <option value="Pertanyaan">Pertanyaan</option>
+      <option value="Saran">Saran</option>
+      <option value="Kritik">Kritik</option>
+      <option value="Apresiasi">Apresiasi</option>
+    </select>
+
+    <label for="feedback-message">Pesan</label>
+    <textarea id="feedback-message" placeholder="Tuliskan pesan atau pertanyaanmu..." required></textarea>
+
+    <button class="btn" type="submit" style="width: 100%;">Kirim Pesan via WhatsApp</button>
+    <p class="form-status" id="feedback-status" role="status" aria-live="polite"></p>
+  </form>
+</section>
+
+<footer class="site-footer">
+  <div class="site-footer-main">
+    <div class="site-footer-brand">
+      <a class="site-footer-logo" href="index.html">Coffee <span>&amp; Book</span></a>
+      <p>Sip Your Coffee, Enjoy Your Story.</p>
+      <p class="site-footer-note">Ruang hangat untuk kopi, bacaan, dan cerita.</p>
+    </div>
+    <nav class="site-footer-nav" aria-label="Navigasi footer">
+      <h3>Jelajahi</h3>
+      <a href="index.html">Beranda</a>
+      <a href="about.html">Tentang Kami</a>
+      <a href="menu.html">Menu</a>
+      <a href="artikel.html">Artikel</a>
+      <a href="contact.html">Kontak</a>
+    </nav>
+    <div class="site-footer-contact">
+      <h3>Hubungi &amp; Ikuti</h3>
+      <p>Ada pertanyaan atau ingin melihat kabar terbaru kami?</p>
+      <div class="site-footer-contact-links">
+        <a class="site-footer-contact-link" href="https://wa.me/6285281585181" target="_blank" rel="noopener noreferrer">WhatsApp <span>0852-8158-5181</span></a>
+        <a class="site-footer-contact-link" href="https://www.instagram.com/coffeeandbook.id/" target="_blank" rel="noopener noreferrer">Instagram <span>@coffeeandbook.id</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="site-footer-bottom">
+    <span>&copy; 2026 Coffee &amp; Book. Semua hak dilindungi.</span>
+    <span>Sip Your Coffee, Enjoy Your Story.</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const form = document.getElementById("feedback-form");
+    const statusEl = document.getElementById("feedback-status");
+    if (!form) return;
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById("feedback-name")?.value.trim() || "-";
+      const email = document.getElementById("feedback-email")?.value.trim() || "-";
+      const topic = document.getElementById("feedback-type")?.value || "Pesan";
+      const message = document.getElementById("feedback-message")?.value.trim() || "";
+
+      if (!message) return;
+
+      const phone = typeof WHATSAPP_NUMBER === "string" && WHATSAPP_NUMBER ? WHATSAPP_NUMBER : "6285281585181";
+      const text = [
+        `Halo *Coffee & Book*, ada pesan baru (${topic}):`,
+        `Nama: ${name}`,
+        `Email: ${email}`,
+        `Pesan: ${message}`
+      ].join("\n");
+
+      const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+
+      if (statusEl) {
+        statusEl.textContent = "Pesan siap dikirim ke WhatsApp.";
+      }
+      form.reset();
+    });
+  });
+</script>
+</body>
+</html>

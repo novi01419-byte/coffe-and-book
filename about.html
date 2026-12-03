@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="footer.css">
+<link rel="stylesheet" href="page-animations.css">
+<script src="page-animations.js" defer></script>
+<title>About Us — Coffee &amp; Book</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- LENIS & GSAP + SCROLLTRIGGER (CDN) -->
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+
+<!-- MOTION ONE (CDN) -->
+<script type="module">
+  import { animate, stagger, inView } from "https://cdn.jsdelivr.net/npm/motion@11.11.13/+esm";
+
+  window.runAboutCardMotion = function () {
+    const cards = document.querySelectorAll(".js-about-card");
+    if (!cards.length) return;
+
+    animate(
+      cards,
+      { opacity: [0, 1], y: [22, 0], scale: [0.97, 1] },
+      {
+        duration: 0.56,
+        delay: stagger(0.09),
+        easing: [0.22, 1, 0.36, 1]
+      }
+    );
+
+    cards.forEach((card) => {
+      if (card.dataset.motionReady) return;
+      card.dataset.motionReady = "1";
+
+      card.addEventListener("pointerenter", () => {
+        animate(card, { y: -6, scale: 1.015 }, { duration: 0.24, easing: "ease-out" });
+      });
+
+      card.addEventListener("pointerleave", () => {
+        animate(card, { y: 0, scale: 1 }, { duration: 0.28, easing: "ease-out" });
+      });
+    });
+  };
+
+  window.addEventListener("DOMContentLoaded", () => {
+    setTimeout(() => window.runAboutCardMotion(), 80);
+
+    document.querySelectorAll(".js-about-panel").forEach((panel) => {
+      inView(panel, () => {
+        animate(
+          panel,
+          { opacity: [0, 1], y: [22, 0] },
+          { duration: 0.65, easing: [0.22, 1, 0.36, 1] }
+        );
+      }, { amount: 0.12 });
+    });
+  });
+</script>
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  :root {
+    --brown: #493326;
+    --espresso-dark: #2c1b12;
+    --light-brown: #9b7653;
+    --coffee-cream: #ead8c0;
+    --cream-soft: #f5ebe0;
+    --cream: #eee3d3;
+    --white: #fffdf9;
+    --bg-main: #faf7f1;
+    --border-sand: #e6dccb;
+    --accent-warm: #c68d63;
+    --muted: #756458;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', Arial, Helvetica, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--brown);
+    line-height: 1.72;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  }
+
+  .word-reveal {
+    display: inline-block;
+    letter-spacing: -0.01em;
+    word-spacing: 0.01em;
+  }
+
+  .word-item {
+    display: inline-block;
+    margin-right: 0.14em;
+    will-change: transform, opacity;
+  }
+
+  /* HEADER COKELAT */
+  header {
+    background: var(--brown);
+    color: #fff;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo {
+    font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+    font-size: 25px;
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+    letter-spacing: -0.005em;
+    word-spacing: 0.01em;
+  }
+
+  .logo span {
+    color: #ead8c0;
+    font-style: italic;
+  }
+
+  nav {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  nav a {
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.25s;
+  }
+
+  nav a:hover {
+    color: #ead8c0;
+  }
+
+  nav a.active-page {
+    color: #fff;
+    background: var(--espresso-dark);
+    padding: 6px 12px;
+    border-radius: 6px;
+  }
+
+  .cart-link {
+    background: var(--espresso-dark);
+    color: #fff;
+    padding: 10px 15px;
+    border-radius: 25px;
+  }
+
+  .cart-link:hover {
+    background: var(--light-brown);
+    color: #fff;
+  }
+
+  /* HERO EDITORIAL ASIMETRIS */
+  .about-hero {
+    background:
+      radial-gradient(circle at 86% 20%, rgba(198, 141, 99, 0.16), transparent 46%),
+      radial-gradient(circle at 12% 85%, rgba(234, 216, 192, 0.78), transparent 52%),
+      #f8f1e7;
+    padding: 62px 6% 74px;
+    border-bottom: 1px solid var(--border-sand);
+  }
+
+  .about-hero-grid {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.15fr 0.9fr;
+    gap: 44px;
+    align-items: center;
+  }
+
+  .subtitle {
+    letter-spacing: 2.2px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--light-brown);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .about-hero h1 {
+    font-size: 54px;
+    line-height: 1.08;
+    font-weight: 700;
+    color: #4a3023;
+    margin-bottom: 16px;
+    letter-spacing: -0.015em;
+    word-spacing: 0.01em;
+  }
+
+  .about-hero-desc {
+    font-size: 14.5px;
+    color: var(--muted);
+    max-width: 540px;
+    margin-bottom: 24px;
+    letter-spacing: -0.005em;
+    word-spacing: 0.01em;
+  }
+
+  .hero-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .btn {
+    display: inline-block;
+    background: var(--brown);
+    color: #fff;
+    border: none;
+    padding: 11px 18px;
+    text-decoration: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.25s;
+  }
+
+  .btn:hover {
+    background: var(--light-brown);
+  }
+
+  .btn-soft {
+    display: inline-block;
+    background: var(--cream-soft);
+    color: var(--brown);
+    border: 1px solid #dfcbb5;
+    padding: 11px 18px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: 0.25s;
+  }
+
+  .btn-soft:hover {
+    background: var(--coffee-cream);
+  }
+
+  /* VISUAL ASIMETRIS HERO */
+  .about-visual {
+    position: relative;
+    padding-top: 18px;
+    padding-right: 14px;
+  }
+
+  .about-visual-back {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 84%;
+    height: 86%;
+    background: var(--coffee-cream);
+    border: 1px solid #dfcbb5;
+    border-radius: 135px 22px 105px 22px;
+    z-index: 0;
+  }
+
+  .about-visual-card {
+    position: relative;
+    z-index: 1;
+    width: 92%;
+    border-radius: 125px 18px 95px 18px;
+    overflow: hidden;
+    border: 4px solid var(--white);
+    box-shadow: 0 16px 32px rgba(73, 51, 38, 0.12);
+    background: var(--cream);
+  }
+
+  .about-visual-card img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.45s ease;
+  }
+
+  .about-visual:hover .about-visual-card img {
+    transform: scale(1.04);
+  }
+
+  .about-visual-note {
+    position: relative;
+    z-index: 2;
+    margin-top: -22px;
+    margin-left: auto;
+    width: 80%;
+    background: var(--white);
+    border: 1px solid var(--border-sand);
+    border-left: 4px solid var(--accent-warm);
+    border-radius: 8px;
+    padding: 12px 15px;
+    box-shadow: 0 10px 20px rgba(73, 51, 38, 0.08);
+  }
+
+  .about-visual-note strong {
+    display: block;
+    font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+    font-size: 18px;
+    color: var(--brown);
+    letter-spacing: -0.01em;
+    word-spacing: 0.01em;
+  }
+
+  .about-visual-note span {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  /* SECTION & PENJELASAN WEB */
+  .section {
+    padding: 68px 8%;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .web-about-band {
+    background: var(--cream-soft);
+    border-top: 1px solid var(--border-sand);
+    border-bottom: 1px solid var(--border-sand);
+  }
+
+  .section-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 26px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-sand);
+  }
+
+  .section-header-row h2 {
+    font-size: 40px;
+    color: #4a3023;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    word-spacing: 0.01em;
+  }
+
+  .section-header-row h2 i {
+    color: #a77b4e;
+  }
+
+  .web-explain-grid {
+    display: grid;
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: 32px;
+    align-items: start;
+  }
+
+  .web-summary-card {
+    background: var(--white);
+    border: 1px solid var(--border-sand);
+    border-top: 4px solid var(--accent-warm);
+    border-radius: 10px;
+    padding: 24px;
+  }
+
+  .web-summary-card h3 {
+    font-size: 27px;
+    color: var(--brown);
+    margin-bottom: 8px;
+  }
+
+  .web-summary-card p {
+    font-size: 13.5px;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+
+  .web-detail-list {
+    list-style: none;
+    font-size: 13.5px;
+    color: var(--brown);
+  }
+
+  .web-detail-list li {
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--border-sand);
+  }
+
+  .web-detail-list li:last-child {
+    border-bottom: none;
+  }
+
+  .web-story-paragraphs p {
+    font-size: 14.5px;
+    color: var(--muted);
+    margin-bottom: 15px;
+    letter-spacing: -0.005em;
+    word-spacing: 0.01em;
+  }
+
+  /* KARTU MENU BEST SELLER (MOTION ONE) */
+  .about-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    margin-top: 16px;
+  }
+
+  .about-cards-grid .about-card:nth-child(even) {
+    transform: translateY(10px);
+  }
+
+  .about-card {
+    background: #fff;
+    border: 1px solid var(--border-sand);
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+  }
+
+  .about-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+
+  .about-card:hover img {
+    transform: scale(1.06);
+  }
+
+  .about-card-info {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .mini-tag {
+    align-self: flex-start;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--light-brown);
+    background: var(--cream-soft);
+    border: 1px solid #e5d2bc;
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+
+  .about-card-info h3 {
+    font-size: 21px;
+    margin-bottom: 6px;
+    color: var(--brown);
+    line-height: 1.2;
+  }
+
+  .about-card-info p {
+    font-size: 13px;
+    color: var(--muted);
+    flex: 1;
+  }
+
+  .about-price {
+    color: var(--light-brown);
+    font-weight: 700;
+    margin: 12px 0;
+    font-size: 15px;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #33231b;
+    color: #fff;
+    text-align: center;
+    padding: 40px 20px;
+    margin-top: 40px;
+  }
+
+  footer h2 {
+    font-size: 28px;
+    margin-bottom: 6px;
+  }
+
+  footer p {
+    color: #d8c6b5;
+    font-size: 13px;
+  }
+
+  .footer-tagline {
+    letter-spacing: -0.01em;
+    word-spacing: 0.01em;
+  }
+
+  @media (max-width: 900px) {
+    .about-hero-grid,
+    .web-explain-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .about-cards-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-cards-grid .about-card:nth-child(even) {
+      transform: none;
+    }
+  }
+
+  @media (max-width: 600px) {
+    header {
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    nav {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .about-hero h1 {
+      font-size: 38px;
+    }
+
+    .section-header-row {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .about-cards-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .about-card img {
+      height: 140px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo">☕ Coffee <span>&amp; Book</span></a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html" class="active-page">About Us</a>
+    <a href="menu.html">Menu</a>
+    <a href="artikel.html">Artikel</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="cart.html" class="cart-link">🛒 Keranjang (<span class="cart-count">0</span>)</a>
+  </nav>
+</header>
+
+<!-- HERO ASIMETRIS -->
+<section class="about-hero">
+  <div class="about-hero-grid">
+    <div>
+      <h1 class="word-reveal">Tentang Coffe &amp; Book</h1>
+      <p class="about-hero-desc">
+        Website ini dibuat sebagai katalog digital dan ruang pemesanan praktis untuk konsep kafe &amp; sudut baca <strong>Coffee &amp; Book</strong> di Jatiroto—memadukan kopi, minuman non-kopi, serta dessert manis dan asin dengan cerita hangat di balik setiap sajian.
+      </p>
+      <div class="hero-btns">
+        <a href="menu.html" class="btn">Lihat Menu Lengkap</a>
+        <a href="#penjelasan-web" class="btn-soft">Baca Penjelasan Web</a>
+      </div>
+    </div>
+
+    <div class="about-visual">
+      <div class="about-visual-back"></div>
+      <div class="about-visual-card">
+        <img
+          src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&amp;fit=crop&amp;w=800&amp;q=80"
+          alt="Secangkir kopi hangat di meja kafe"
+          onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&amp;fit=crop&w=800&q=80';"
+        >
+      </div>
+      <div class="about-visual-note">
+        <strong>Sip Your Coffee, Enjoy Your Story.</strong>
+        <span>Kopi, Non-Kopi, Dessert Manis &amp; Asin</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PENJELASAN TENTANG WEB COFFEE & BOOK -->
+<section class="web-about-band js-about-panel" id="penjelasan-web">
+  <div class="section">
+    <div class="section-header-row">
+      <div>
+        <p class="subtitle">PLATFORM &amp; KONSEP</p>
+        <h2 class="word-reveal">Penjelasan Web <i>Coffee &amp; Book</i></h2>
+      </div>
+    </div>
+
+    <div class="web-explain-grid">
+      <aside class="web-summary-card">
+        <p class="subtitle">FITUR UTAMA</p>
+        <h3>Katalog, Keranjang &amp; Pesan WA</h3>
+        <p>
+          Dirancang agar pengunjung bisa memilih menu dengan nyaman sebelum lanjut ke pemesanan.
+        </p>
+        <ul class="web-detail-list">
+          <li><strong>Kategori Menu:</strong> Kopi, Non-Kopi, Dessert Manis &amp; Asin</li>
+          <li><strong>Keranjang Belanja:</strong> Tambah/kurangi jumlah &amp; hitung subtotal otomatis</li>
+          <li><strong>Pemesanan Langsung:</strong> Rekap pesanan terkirim ke WhatsApp</li>
+          <li><strong>Lokasi Kafe:</strong> Jl. Kenangan Senja No. 12, Jatiroto</li>
+        </ul>
+      </aside>
+
+      <div class="web-story-paragraphs">
+        <p>
+          Web <strong>Coffee &amp; Book</strong> dibangun untuk memperkenalkan identitas kafe baca yang hangat dan bersahabat, tempat secangkir minuman menemani waktu membaca, belajar, atau berbincang santai.
+        </p>
+        <p>
+          Melalui halaman Menu dan Keranjang, pengunjung dapat menelusuri berbagai pilihan kopi, minuman non-kopi, serta dessert manis dan asin, lalu menyusun pesanan dengan cepat tanpa ribet.
+        </p>
+        <p>
+          Halaman About Us ini hadir untuk menceritakan maksud pembuatan website, nuansa warna krem dan cokelat kopi yang dipakai, serta menu-menu favorit yang paling sering dipilih pengunjung.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU BEST SELLER -->
+<section class="section js-about-panel" id="bestseller-about">
+  <div class="section-header-row">
+    <div>
+      <p class="subtitle">FAVORIT PENGUNJUNG</p>
+      <h2 class="word-reveal">Menu <i>Best Seller</i></h2>
+    </div>
+    <a href="menu.html" class="btn-soft">Semua Kategori →</a>
+  </div>
+
+  <div class="about-cards-grid" id="about-bestseller-cards"></div>
+</section>
+
+<footer class="site-footer">
+  <div class="site-footer-main">
+    <div class="site-footer-brand">
+      <a class="site-footer-logo" href="index.html">Coffee <span>&amp; Book</span></a>
+      <p>Sip Your Coffee, Enjoy Your Story.</p>
+      <p class="site-footer-note">Ruang hangat untuk kopi, bacaan, dan cerita.</p>
+    </div>
+    <nav class="site-footer-nav" aria-label="Navigasi footer">
+      <h3>Jelajahi</h3>
+      <a href="index.html">Beranda</a>
+      <a href="about.html">Tentang Kami</a>
+      <a href="menu.html">Menu</a>
+      <a href="artikel.html">Artikel</a>
+      <a href="contact.html">Kontak</a>
+    </nav>
+    <div class="site-footer-contact">
+      <h3>Hubungi &amp; Ikuti</h3>
+      <p>Ada pertanyaan atau ingin melihat kabar terbaru kami?</p>
+      <div class="site-footer-contact-links">
+        <a class="site-footer-contact-link" href="https://wa.me/6285281585181" target="_blank" rel="noopener noreferrer">WhatsApp <span>0852-8158-5181</span></a>
+        <a class="site-footer-contact-link" href="https://www.instagram.com/coffeeandbook.id/" target="_blank" rel="noopener noreferrer">Instagram <span>@coffeeandbook.id</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="site-footer-bottom">
+    <span>&copy; 2026 Coffee &amp; Book. Semua hak dilindungi.</span>
+    <span>Sip Your Coffee, Enjoy Your Story.</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script>
+  const SAFE_ABOUT_FALLBACK =
+    "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80";
+
+  const BEST_SELLER_ABOUT_ITEMS = [
+    {
+      id: "cf-2",
+      tag: "Coffee • Kopi",
+      name: "Kopi Susu Gula Aren",
+      desc: "Espresso lembut dipadu susu segar dan gula aren asli.",
+      price: 22000,
+      img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      id: "nc-1",
+      tag: "Coffee • Non-Kopi",
+      name: "Matcha Latte",
+      desc: "Teh hijau matcha lembut berpadu susu segar untuk teman baca.",
+      price: 25000,
+      img: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      id: "sw-1",
+      tag: "Dessert • Manis",
+      name: "Classic Tiramisu",
+      desc: "Dessert manis lembut berlapis krim dan taburan cokelat klasik.",
+      price: 28000,
+      img: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      id: "sv-1",
+      tag: "Dessert • Asin",
+      name: "Garlic Cheese Bread",
+      desc: "Roti panggang asin gurih dengan lelehan keju hangat.",
+      price: 22000,
+      img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80"
+    }
+  ];
+
+  function renderAboutBestSeller() {
+    const grid = document.getElementById("about-bestseller-cards");
+    if (!grid) return;
+
+    grid.innerHTML = BEST_SELLER_ABOUT_ITEMS.map((item) => `
+      <article class="about-card js-about-card">
+        <img
+          src="${item.img}"
+          alt="${item.name}"
+          loading="lazy"
+          onerror="this.onerror=null;this.src='${SAFE_ABOUT_FALLBACK}';"
+        >
+        <div class="about-card-info">
+          <span class="mini-tag">${item.tag}</span>
+          <h3>${item.name}</h3>
+          <p>${item.desc}</p>
+          <div class="about-price">Rp${item.price.toLocaleString("id-ID")}</div>
+          <button
+            type="button"
+            class="btn"
+            style="width:100%;"
+            onclick="typeof addToCart === 'function' ? addToCart('${item.id}') : alert('Ditambahkan: ${item.name}')"
+          >
+            Tambah ke Keranjang
+          </button>
+        </div>
+      </article>
+    `).join("");
+
+    if (typeof window.runAboutCardMotion === "function") {
+      window.runAboutCardMotion();
+    }
+  }
+
+  function initAboutPageMotion() {
+    if (typeof Lenis !== "undefined") {
+      const lenis = new Lenis({
+        duration: 1.15,
+        smoothWheel: true
+      });
+      if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
+        gsap.registerPlugin(ScrollTrigger);
+        lenis.on("scroll", ScrollTrigger.update);
+        gsap.ticker.add((time) => lenis.raf(time * 1000));
+        gsap.ticker.lagSmoothing(0);
+      } else {
+        function rafLoop(time) {
+          lenis.raf(time);
+          requestAnimationFrame(rafLoop);
+        }
+        requestAnimationFrame(rafLoop);
+      }
+    }
+
+    if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
+      gsap.registerPlugin(ScrollTrigger);
+
+      document.querySelectorAll(".word-reveal").forEach((heading) => {
+        if (heading.dataset.wordSplit) return;
+        heading.dataset.wordSplit = "1";
+
+        const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
+        const textNodes = [];
+        let node;
+        while ((node = walker.nextNode())) {
+          if (node.nodeValue.trim()) textNodes.push(node);
+        }
+
+        textNodes.forEach((txtNode) => {
+          const isItalic = txtNode.parentElement && txtNode.parentElement.tagName === "I";
+          const parts = txtNode.nodeValue.split(/(\s+)/);
+          const frag = document.createDocumentFragment();
+
+          parts.forEach((part) => {
+            if (/^\s+$/.test(part)) {
+              frag.appendChild(document.createTextNode(part));
+            } else if (part) {
+              const span = document.createElement("span");
+              span.className = "word-item";
+              if (isItalic) span.style.fontStyle = "italic";
+              span.textContent = part;
+              frag.appendChild(span);
+            }
+          });
+
+          txtNode.parentNode.replaceChild(frag, txtNode);
+        });
+
+        const words = heading.querySelectorAll(".word-item");
+        gsap.from(words, {
+          y: 26,
+          opacity: 0,
+          duration: 0.6,
+          stagger: 0.06,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: heading,
+            start: "top 86%",
+            once: true
+          }
+        });
+      });
+    }
+  }
+
+  window.addEventListener("load", () => {
+    renderAboutBestSeller();
+    initAboutPageMotion();
+  });
+</script>
+</body>
+</html>

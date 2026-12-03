@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="footer.css">
+<title>Coffee &amp; Book — Sip your coffee, enjoy your story</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- LENIS & GSAP + SCROLLTRIGGER (CDN) -->
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+
+<!-- MOTION ONE (CDN) -->
+<script type="module">
+  import { animate, stagger, inView } from "https://cdn.jsdelivr.net/npm/motion@11.11.13/+esm";
+
+  window.runProductEntrance = function () {
+    const cards = document.querySelectorAll(".js-motion-card");
+    if (!cards.length) return;
+
+    animate(
+      cards,
+      { opacity: [0, 1], y: [22, 0], scale: [0.97, 1] },
+      {
+        duration: 0.55,
+        delay: stagger(0.08),
+        easing: [0.22, 1, 0.36, 1]
+      }
+    );
+
+    cards.forEach((card) => {
+      if (card.dataset.motionBound) return;
+      card.dataset.motionBound = "1";
+
+      card.addEventListener("pointerenter", () => {
+        animate(card, { y: -6, scale: 1.015 }, { duration: 0.25, easing: "ease-out" });
+      });
+
+      card.addEventListener("pointerleave", () => {
+        animate(card, { y: 0, scale: 1 }, { duration: 0.28, easing: "ease-out" });
+      });
+    });
+  };
+
+  window.addEventListener("DOMContentLoaded", () => {
+    setTimeout(() => window.runProductEntrance(), 80);
+
+    document.querySelectorAll(".js-reveal-panel").forEach((panel) => {
+      inView(panel, () => {
+        animate(
+          panel,
+          { opacity: [0, 1], y: [22, 0] },
+          { duration: 0.65, easing: [0.22, 1, 0.36, 1] }
+        );
+      }, { amount: 0.12 });
+    });
+  });
+</script>
+
+<style>
+  :root {
+    --soft-brown: #8e674b;
+    --blush: #f3dfd7;
+    --blush-soft: #f9ece6;
+    --espresso: #3b2417;
+    --espresso-dark: #25150c;
+    --soft-gold: #c89d54;
+    --cream-paper: #fbf6ef;
+    --card-surface: #fffdfb;
+    --ink: #3b2417;
+    --ink-muted: #755d4c;
+    --border-warm: #e6d4c3;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+    background-color: var(--cream-paper);
+    color: var(--ink);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+
+  @keyframes floatGentle {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-7px);
+    }
+  }
+
+  @keyframes heroEntrance {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* WORD-BY-WORD REVEAL DENGAN SPASI PAS */
+  .word-reveal {
+    display: inline-block;
+    letter-spacing: -0.01em;
+    word-spacing: 0.01em;
+  }
+
+  .word-item {
+    display: inline-block;
+    will-change: transform, opacity;
+  }
+
+  /* HEADER COKELAT */
+  header {
+    background-color: var(--espresso);
+    color: #fff;
+    padding: 15px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(200, 157, 84, 0.3);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    text-decoration: none;
+    color: #fff;
+  }
+
+  .brand-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--soft-gold), var(--soft-brown));
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    transition: transform 0.3s ease;
+  }
+
+  .brand:hover .brand-logo {
+    transform: rotate(-8deg) scale(1.05);
+  }
+
+  .brand-name {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.005em;
+    word-spacing: 0.01em;
+  }
+
+  .brand-name i {
+    color: #f4d3a1;
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+
+  nav a {
+    color: rgba(255, 255, 255, 0.92);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 500;
+    transition: color 0.2s ease;
+  }
+
+  nav a:hover,
+  nav a.active-link {
+    color: #f4d3a1;
+  }
+
+  header nav a:not(.nav-cart) {
+    position: relative;
+    padding-bottom: 4px;
+  }
+
+  header nav a:not(.nav-cart)::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 1px;
+    background: #f4d3a1;
+    content: "";
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s ease;
+  }
+
+  header nav a:not(.nav-cart):hover::after,
+  header nav a.active-link::after {
+    transform: scaleX(1);
+  }
+
+  .nav-cart {
+    background: rgba(243, 223, 215, 0.16);
+    border: 1px solid rgba(200, 157, 84, 0.5);
+    padding: 8px 15px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+
+  .nav-cart:hover {
+    background: var(--blush);
+    color: var(--espresso) !important;
+  }
+
+  /* HERO ASIMETRIS DENGAN FOTO ASLI */
+  .editorial-hero {
+    background:
+      radial-gradient(circle at 86% 22%, rgba(243, 223, 215, 0.9), transparent 46%),
+      radial-gradient(circle at 12% 85%, rgba(200, 157, 84, 0.16), transparent 52%),
+      var(--cream-paper);
+    padding: 60px 6% 74px;
+    border-bottom: 1px solid var(--border-warm);
+  }
+
+  .hero-asym {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.15fr 0.9fr;
+    gap: 44px;
+    align-items: center;
+  }
+
+  .hero-asym > div:first-child {
+    animation: heroEntrance 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-collage {
+    animation: heroEntrance 0.9s 0.12s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    color: var(--soft-brown);
+    margin-bottom: 12px;
+  }
+
+  .hero-title {
+    font-size: 56px;
+    line-height: 1.06;
+    font-weight: 700;
+    color: var(--espresso);
+    margin-bottom: 16px;
+    letter-spacing: -0.015em;
+    word-spacing: 0.01em;
+  }
+
+  .hero-title i {
+    font-style: italic;
+    color: var(--soft-brown);
+  }
+
+  .hero-desc {
+    color: var(--ink-muted);
+    font-size: 15px;
+    max-width: 530px;
+    margin-bottom: 26px;
+    letter-spacing: -0.005em;
+    word-spacing: 0.01em;
+  }
+
+  .hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .btn-espresso {
+    background-color: var(--espresso);
+    color: #fff;
+    border: 1px solid var(--espresso);
+    padding: 12px 22px;
+    border-radius: 9px;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.22s ease;
+  }
+
+  .btn-espresso:hover {
+    background-color: var(--soft-brown);
+    border-color: var(--soft-brown);
+    transform: translateY(-2px);
+  }
+
+  .btn-blush {
+    background-color: var(--blush-soft);
+    color: var(--espresso);
+    border: 1px solid rgba(200, 157, 84, 0.55);
+    padding: 12px 20px;
+    border-radius: 9px;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.22s ease;
+  }
+
+  .btn-blush:hover {
+    background-color: var(--blush);
+    transform: translateY(-2px);
+  }
+
+  .hero-collage {
+    position: relative;
+    padding-top: 22px;
+    padding-right: 16px;
+  }
+
+  .hero-frame-back {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 84%;
+    height: 86%;
+    background-color: var(--blush);
+    border: 1px solid rgba(200, 157, 84, 0.5);
+    border-radius: 150px 28px 120px 28px;
+    z-index: 0;
+    animation: floatGentle 6.5s ease-in-out infinite;
+  }
+
+  .hero-photo-main {
+    position: relative;
+    z-index: 1;
+    width: 92%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 140px 24px 110px 24px;
+    border: 5px solid var(--card-surface);
+    box-shadow: 0 22px 42px rgba(59, 36, 23, 0.16);
+    display: block;
+    transition: transform 0.45s ease;
+  }
+
+  .hero-collage:hover .hero-photo-main {
+    transform: scale(1.02);
+  }
+
+  .hero-caption-box {
+    position: relative;
+    z-index: 2;
+    margin-top: -26px;
+    margin-left: auto;
+    width: 78%;
+    background-color: var(--card-surface);
+    border: 1px solid var(--border-warm);
+    border-left: 4px solid var(--soft-gold);
+    border-radius: 12px;
+    padding: 12px 16px;
+    box-shadow: 0 12px 24px rgba(59, 36, 23, 0.08);
+    animation: floatGentle 4.2s ease-in-out infinite;
+  }
+
+  .hero-caption-box strong {
+    display: block;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 18px;
+    color: var(--espresso);
+    letter-spacing: -0.01em;
+    word-spacing: 0.01em;
+  }
+
+  .hero-caption-box span {
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  /* CONTAINER & SECTION */
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 72px 6%;
+  }
+
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border-warm);
+  }
+
+  .section-title {
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--espresso);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    word-spacing: 0.01em;
+  }
+
+  .section-title i {
+    font-style: italic;
+    color: var(--soft-brown);
+  }
+
+  .section-link {
+    color: var(--espresso);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--soft-gold);
+    padding-bottom: 2px;
+  }
+
+  /* SLIDER OTOMATIS */
+  .slider-band {
+    background-color: var(--blush-soft);
+    border-top: 1px solid var(--border-warm);
+    border-bottom: 1px solid var(--border-warm);
+    scroll-margin-top: 96px;
+  }
+
+  .slider-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+
+  .slider-status {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+
+  .slider-buttons {
+    display: flex;
+    gap: 8px;
+  }
+
+  .slider-btn {
+    background-color: var(--card-surface);
+    color: var(--espresso);
+    border: 1px solid var(--soft-gold);
+    padding: 8px 15px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .slider-btn:hover {
+    background-color: var(--espresso);
+    color: #fff;
+  }
+
+  .slider-viewport {
+    overflow: hidden;
+    border-radius: 14px;
+  }
+
+  .slider-track {
+    display: flex;
+    gap: 20px;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .slide-item {
+    flex: 0 0 calc((100% - 40px) / 3);
+    min-width: calc((100% - 40px) / 3);
+  }
+
+  /* KARTU MENU DENGAN FOTO ASLI */
+  .product-card {
+    background-color: var(--card-surface);
+    border: 1px solid var(--border-warm);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    box-shadow: 0 8px 20px rgba(59, 36, 23, 0.05);
+  }
+
+  .product-img-wrap {
+    overflow: hidden;
+    background-color: var(--blush);
+  }
+
+  .product-card img {
+    width: 100%;
+    height: 185px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.45s ease;
+  }
+
+  .product-card:hover img {
+    transform: scale(1.07);
+  }
+
+  .product-body {
+    padding: 16px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .cat-pill {
+    align-self: flex-start;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--soft-brown);
+    background-color: var(--blush);
+    border: 1px solid rgba(200, 157, 84, 0.35);
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+
+  .product-body h3 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--espresso);
+    margin-bottom: 6px;
+    line-height: 1.2;
+  }
+
+  .product-body p {
+    font-size: 13px;
+    color: var(--ink-muted);
+    flex: 1;
+    margin-bottom: 12px;
+  }
+
+  .product-price {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--espresso);
+    margin-bottom: 10px;
+  }
+
+  .promo-prices {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+
+  .promo-original-price {
+    color: #947f70;
+    font-size: 12px;
+    text-decoration: line-through;
+  }
+
+  .promo-current-price {
+    color: var(--espresso);
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  .promo-saving {
+    color: #6b7545 !important;
+    font-size: 11px !important;
+    font-weight: 700;
+    margin-bottom: 12px !important;
+  }
+
+  .promo-card .btn-espresso {
+    margin-top: auto;
+  }
+
+  /* BEST SELLER ASIMETRIS */
+  .bestseller-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+  }
+
+  .bestseller-grid .product-card:nth-child(even) {
+    transform: translateY(10px);
+  }
+
+  /* LOKASI & KONTAK */
+  .info-section {
+    background-color: #f4e6de;
+    border-top: 1px solid var(--border-warm);
+    border-bottom: 1px solid var(--border-warm);
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 28px;
+    align-items: start;
+  }
+
+  .info-card {
+    background-color: var(--card-surface);
+    border: 1px solid var(--border-warm);
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 10px 24px rgba(59, 36, 23, 0.05);
+  }
+
+  .info-card h3 {
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--espresso);
+    margin-bottom: 10px;
+  }
+
+  .info-card p {
+    font-size: 14px;
+    color: var(--ink-muted);
+    margin-bottom: 14px;
+  }
+
+  .info-list {
+    list-style: none;
+    font-size: 13.5px;
+    margin-bottom: 18px;
+  }
+
+  .info-list li {
+    margin-bottom: 7px;
+  }
+
+  .contact-form label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--espresso);
+    margin-bottom: 4px;
+  }
+
+  .contact-form input,
+  .contact-form textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border-warm);
+    border-radius: 8px;
+    background-color: var(--cream-paper);
+    font-family: inherit;
+    font-size: 13.5px;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+
+  /* FOOTER */
+  footer {
+    background-color: var(--espresso-dark);
+    color: #fff;
+    padding: 38px 6%;
+    text-align: center;
+  }
+
+  footer h2 {
+    font-size: 28px;
+    margin-bottom: 6px;
+  }
+
+  footer p {
+    color: #e6d0b8;
+    font-size: 13px;
+    letter-spacing: -0.005em;
+    word-spacing: 0.01em;
+  }
+
+  @media (max-width: 980px) {
+    .hero-asym {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-caption-box {
+      animation: none;
+    }
+
+    .slide-item {
+      flex: 0 0 calc((100% - 20px) / 2);
+      min-width: calc((100% - 20px) / 2);
+    }
+
+    .bestseller-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .bestseller-grid .product-card:nth-child(even) {
+      transform: none;
+    }
+
+    .info-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 620px) {
+    header {
+      flex-direction: column;
+      padding: 14px 5%;
+    }
+
+    nav {
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .hero-title {
+      font-size: 40px;
+    }
+
+    .section-title {
+      font-size: 32px;
+    }
+
+    .section-head {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .slide-item {
+      flex: 0 0 100%;
+      min-width: 100%;
+    }
+
+    .bestseller-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      scroll-behavior: auto !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="brand">
+    <span class="brand-logo">☕</span>
+    <span class="brand-name">Coffee <i>&amp; Book</i></span>
+  </a>
+  <nav>
+    <a href="index.html" class="active-link">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="menu.html">Menu</a>
+    <a href="artikel.html">Artikel</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="cart.html" class="nav-cart">🛒 Keranjang (<span class="cart-count">0</span>)</a>
+  </nav>
+</header>
+
+<!-- HERO ASIMETRIS DENGAN FOTO ASLI -->
+<section class="editorial-hero">
+  <div class="hero-asym">
+    <div>
+      <p class="kicker">ROMANTIC WARM CAFE &amp; READING CORNER</p>
+      <h1 class="hero-title word-reveal">Sip your <i>coffee</i>, enjoy your story.</h1>
+      <p class="hero-desc">
+        Ruang baca hangat berpadu aroma kopi, minuman non-kopi, serta dessert manis dan asin yang diracik perlahan untuk menemani waktumu.
+      </p>
+      <div class="hero-cta">
+        <a href="menu.html" class="btn-espresso">Jelajahi Semua Menu</a>
+        <a href="#promo-slider" class="btn-blush">Lihat Promo Menu</a>
+      </div>
+    </div>
+
+    <div class="hero-collage">
+      <div class="hero-frame-back"></div>
+      <img
+        class="hero-photo-main"
+        src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&amp;fit=crop&w=800&q=80"
+        alt="Secangkir kopi hangat di atas meja kafe"
+        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&amp;fit=crop&w=800&q=80';"
+      >
+      <div class="hero-caption-box">
+        <strong>Buka Setiap Hari • 08.00 – 22.00 WIB</strong>
+        <span>Kopi, Non-Kopi, Dessert Manis &amp; Asin</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMO MENU SLIDER OTOMATIS -->
+<section class="slider-band js-reveal-panel" id="promo-slider">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="kicker">PAKET HEMAT COFFEE &amp; BOOK</p>
+        <h2 class="section-title word-reveal">Promo Menu <i>Spesial</i></h2>
+      </div>
+      <a href="menu.html#promo-menu" class="section-link">Lihat Promo Menu →</a>
+    </div>
+
+    <div id="promo-slider-box">
+      <div class="slider-controls">
+        <span class="slider-status" id="promo-slider-status">Promo bergeser otomatis • Arahkan kursor untuk jeda</span>
+        <div class="slider-buttons">
+          <button type="button" class="slider-btn" id="promo-slider-prev" aria-label="Promo sebelumnya">← Prev</button>
+          <button type="button" class="slider-btn" id="promo-slider-next" aria-label="Promo berikutnya">Next →</button>
+        </div>
+      </div>
+
+      <div class="slider-viewport">
+        <div class="slider-track" id="promo-track"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEST SELLER -->
+<section class="container js-reveal-panel" id="best-seller">
+  <div class="section-head">
+    <div>
+      <p class="kicker">FAVORIT PENGUNJUNG</p>
+      <h2 class="section-title word-reveal">Menu <i>Best Seller</i></h2>
+    </div>
+    <a href="menu.html" class="section-link">Semua Kategori →</a>
+  </div>
+
+  <div class="bestseller-grid" id="bestseller-grid"></div>
+</section>
+
+<!-- LOKASI & KONTAK -->
+<section class="info-section js-reveal-panel" id="lokasi">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="kicker">KUNJUNGI &amp; HUBUNGI KAMI</p>
+        <h2 class="section-title word-reveal">Lokasi &amp; <i>Kontak</i></h2>
+      </div>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <p class="kicker">ALAMAT &amp; JAM BUKA</p>
+        <h3>Coffee &amp; Book Space</h3>
+        <p>
+          Sudut tenang dengan pencahayaan hangat, aroma kopi panggang, dan rak baca yang nyaman untuk bersantai.
+        </p>
+        <ul class="info-list">
+          <li><strong>Alamat:</strong> Jl. Kenangan Senja No. 12, Jatiroto</li>
+          <li><strong>Jam Buka:</strong> Senin – Minggu, 08.00 – 22.00 WIB</li>
+          <li><strong>Layanan:</strong> Dine-in, Take Away &amp; Pesan WhatsApp</li>
+        </ul>
+        <a href="https://maps.google.com/?q=Jatiroto" target="_blank" rel="noopener noreferrer" class="btn-blush">
+          Buka Google Maps
+        </a>
+      </div>
+
+      <div class="info-card" id="kontak-cepat">
+        <p class="kicker">PESAN LANGSUNG</p>
+        <h3>Kontak WhatsApp</h3>
+        <p>
+          Kirim pertanyaan menu, reservasi meja baca, atau sapaan langsung ke nomor <strong>0852-8158-5181</strong>.
+        </p>
+        <form class="contact-form" onsubmit="kirimKontakHomeWA(event)">
+          <label for="home-nama-pengirim">Nama</label>
+          <input type="text" id="home-nama-pengirim" placeholder="Nama kamu" required>
+
+          <label for="home-pesan-pengirim">Pesan</label>
+          <textarea id="home-pesan-pengirim" rows="3" placeholder="Tulis pesan atau pertanyaanmu..." required></textarea>
+
+          <button type="submit" class="btn-espresso" style="width:100%;">Kirim ke WhatsApp</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="site-footer-main">
+    <div class="site-footer-brand">
+      <a class="site-footer-logo" href="index.html">Coffee <span>&amp; Book</span></a>
+      <p>Sip your coffee, enjoy your story.</p>
+      <p class="site-footer-note">Ruang hangat untuk kopi, bacaan, dan cerita.</p>
+    </div>
+    <nav class="site-footer-nav" aria-label="Navigasi footer">
+      <h3>Jelajahi</h3>
+      <a href="index.html">Beranda</a>
+      <a href="about.html">Tentang Kami</a>
+      <a href="menu.html">Menu</a>
+      <a href="artikel.html">Artikel</a>
+      <a href="contact.html">Kontak</a>
+    </nav>
+    <div class="site-footer-contact">
+      <h3>Hubungi &amp; Ikuti</h3>
+      <p>Ada pertanyaan atau ingin melihat kabar terbaru kami?</p>
+      <div class="site-footer-contact-links">
+        <a class="site-footer-contact-link" href="https://wa.me/6285281585181" target="_blank" rel="noopener noreferrer">WhatsApp <span>0852-8158-5181</span></a>
+        <a class="site-footer-contact-link" href="https://www.instagram.com/coffeeandbook.id/" target="_blank" rel="noopener noreferrer">Instagram <span>@coffeeandbook.id</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="site-footer-bottom">
+    <span>&copy; 2026 Coffee &amp; Book. Semua hak dilindungi.</span>
+    <span>Sip your coffee, enjoy your story.</span>
+  </div>
+</footer>
+
+<script src="promo-data.js"></script>
+<script src="script.js"></script>
+<script>
+  const SAFE_COFFEE_FALLBACK =
+    "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80";
+
+  const HOME_MENU_ITEMS = [
+    {
+      id: "cf-2",
+      category: "Coffee • Kopi",
+      name: "Kopi Susu Gula Aren",
+      desc: "Espresso lembut dengan susu segar dan gula aren pilihan.",
+      price: 22000,
+      img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      id: "cf-3",
+      category: "Coffee • Kopi",
+      name: "Caramel Macchiato",
+      desc: "Susu hangat lembut, shot espresso, dan saus karamel manis.",
+      price: 26000,
+      img: "https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      id: "nc-1",
+      category: "Coffee • Non-Kopi",
+      name: "Matcha Latte",
+      desc: "Teh hijau matcha creamy yang menenangkan saat membaca.",
+      price: 25000,
+      img: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      id: "nc-2",
+      category: "Coffee • Non-Kopi",
+      name: "Signature Dark Chocolate",
+      desc: "Cokelat pekat hangat dengan rasa manis seimbang.",
+      price: 24000,
+      img: "https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      id: "sw-1",
+      category: "Dessert • Manis",
+      name: "Classic Tiramisu",
+      desc: "Lapisan krim lembut manis dengan taburan cokelat klasik.",
+      price: 28000,
+      img: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      id: "sv-1",
+      category: "Dessert • Asin",
+      name: "Garlic Cheese Bread",
+      desc: "Roti panggang asin gurih dengan lelehan keju hangat.",
+      price: 22000,
+      img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80"
+    }
+  ];
+
+  const PROMO_ITEMS = window.COFFEE_BOOK_PROMOS;
+  if (!Array.isArray(PROMO_ITEMS)) throw new Error("Data promo menu tidak dapat dimuat.");
+
+  const BEST_SELLER_IDS = ["cf-2", "nc-1", "sw-1", "sv-1"];
+
+  function formatRp(n) {
+    return "Rp" + Number(n || 0).toLocaleString("id-ID");
+  }
+
+  function renderCardMarkup(item) {
+    return `
+      <article class="product-card js-motion-card">
+        <div class="product-img-wrap">
+          <img
+            src="${item.img}"
+            alt="${item.name}"
+            loading="lazy"
+            onerror="this.onerror=null;this.src='${SAFE_COFFEE_FALLBACK}';"
+          >
+        </div>
+        <div class="product-body">
+          <span class="cat-pill">${item.category}</span>
+          <h3>${item.name}</h3>
+          <p>${item.desc}</p>
+          <div class="product-price">${formatRp(item.price)}</div>
+          <button
+            type="button"
+            class="btn-espresso"
+            style="width:100%;"
+            onclick="typeof addToCart === 'function' ? addToCart('${item.id}') : alert('Ditambahkan: ${item.name}')"
+          >
+            Tambah ke Keranjang
+          </button>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderPromoCardMarkup(promo) {
+    return `
+      <article class="product-card promo-card js-motion-card">
+        <div class="product-img-wrap">
+          <img
+            src="${promo.img}"
+            alt="${promo.name}"
+            loading="lazy"
+            onerror="this.onerror=null;this.src='${SAFE_COFFEE_FALLBACK}';"
+          >
+        </div>
+        <div class="product-body">
+          <span class="cat-pill">Promo Menu</span>
+          <h3>${promo.name}</h3>
+          <p>${promo.desc}</p>
+          <div class="promo-prices">
+            <span class="promo-original-price">${formatRp(promo.regularPrice)}</span>
+            <strong class="promo-current-price">${formatRp(promo.price)}</strong>
+          </div>
+          <p class="promo-saving">Hemat ${formatRp(promo.regularPrice - promo.price)}</p>
+          <a class="btn-espresso" href="menu.html#promo-menu">Pilih Promo →</a>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderPromoAndBestSeller() {
+    const track = document.getElementById("promo-track");
+    if (track) {
+      track.innerHTML = PROMO_ITEMS.map((promo) => `
+        <div class="slide-item">
+          ${renderPromoCardMarkup(promo)}
+        </div>
+      `).join("");
+    }
+
+    const bestGrid = document.getElementById("bestseller-grid");
+    if (bestGrid) {
+      const bestItems = BEST_SELLER_IDS
+        .map((id) => HOME_MENU_ITEMS.find((x) => x.id === id))
+        .filter(Boolean);
+      bestGrid.innerHTML = bestItems.map((item) => renderCardMarkup(item)).join("");
+    }
+
+    if (typeof window.runProductEntrance === "function") {
+      window.runProductEntrance();
+    }
+  }
+
+  function initPromoSlider() {
+    const box = document.getElementById("promo-slider-box");
+    const track = document.getElementById("promo-track");
+    const prevBtn = document.getElementById("promo-slider-prev");
+    const nextBtn = document.getElementById("promo-slider-next");
+    const statusEl = document.getElementById("promo-slider-status");
+    if (!box || !track || !prevBtn || !nextBtn) return;
+
+    let currentIndex = 0;
+    let timer = null;
+    let isHovered = false;
+
+    function visibleCount() {
+      if (window.innerWidth <= 620) return 1;
+      if (window.innerWidth <= 980) return 2;
+      return 3;
+    }
+
+    function maxIndex() {
+      return Math.max(0, PROMO_ITEMS.length - visibleCount());
+    }
+
+    function updateSlide() {
+      const slides = track.querySelectorAll(".slide-item");
+      if (!slides.length) return;
+      const slideWidth = slides[0].getBoundingClientRect().width;
+      const gap = 20;
+      currentIndex = Math.min(currentIndex, maxIndex());
+      track.style.transform = `translateX(-${currentIndex * (slideWidth + gap)}px)`;
+    }
+
+    function stepNext() {
+      currentIndex = currentIndex >= maxIndex() ? 0 : currentIndex + 1;
+      updateSlide();
+    }
+
+    function stepPrev() {
+      currentIndex = currentIndex <= 0 ? maxIndex() : currentIndex - 1;
+      updateSlide();
+    }
+
+    function startTimer() {
+      if (timer) clearInterval(timer);
+      timer = setInterval(() => {
+        if (!isHovered) stepNext();
+      }, 3200);
+    }
+
+    nextBtn.addEventListener("click", () => {
+      stepNext();
+      startTimer();
+    });
+
+    prevBtn.addEventListener("click", () => {
+      stepPrev();
+      startTimer();
+    });
+
+    box.addEventListener("mouseenter", () => {
+      isHovered = true;
+      if (statusEl) statusEl.textContent = "Promo dijeda • Lepaskan kursor untuk lanjut";
+    });
+
+    box.addEventListener("mouseleave", () => {
+      isHovered = false;
+      if (statusEl) statusEl.textContent = "Promo bergeser otomatis • Arahkan kursor untuk jeda";
+    });
+
+    window.addEventListener("resize", updateSlide);
+    updateSlide();
+    startTimer();
+  }
+
+  function initLenisAndGsapReveal() {
+    if (typeof Lenis !== "undefined") {
+      const lenis = new Lenis({
+        duration: 1.15,
+        smoothWheel: true
+      });
+      if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
+        gsap.registerPlugin(ScrollTrigger);
+        lenis.on("scroll", ScrollTrigger.update);
+        gsap.ticker.add((time) => lenis.raf(time * 1000));
+        gsap.ticker.lagSmoothing(0);
+      } else {
+        function rafLoop(time) {
+          lenis.raf(time);
+          requestAnimationFrame(rafLoop);
+        }
+        requestAnimationFrame(rafLoop);
+      }
+    }
+
+    if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
+      gsap.registerPlugin(ScrollTrigger);
+
+      document.querySelectorAll(".word-reveal").forEach((heading) => {
+        if (heading.dataset.wordSplit) return;
+        heading.dataset.wordSplit = "1";
+
+        const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
+        const textNodes = [];
+        let node;
+        while ((node = walker.nextNode())) {
+          if (node.nodeValue.trim()) textNodes.push(node);
+        }
+
+        textNodes.forEach((txtNode) => {
+          const isItalic = txtNode.parentElement && txtNode.parentElement.tagName === "I";
+          const parts = txtNode.nodeValue.split(/(\s+)/);
+          const frag = document.createDocumentFragment();
+
+          parts.forEach((part) => {
+            if (/^\s+$/.test(part)) {
+              frag.appendChild(document.createTextNode(part));
+            } else if (part) {
+              const span = document.createElement("span");
+              span.className = "word-item";
+              if (isItalic) span.style.fontStyle = "italic";
+              span.textContent = part;
+              frag.appendChild(span);
+            }
+          });
+
+          txtNode.parentNode.replaceChild(frag, txtNode);
+        });
+
+        const words = heading.querySelectorAll(".word-item");
+        gsap.from(words, {
+          y: 26,
+          opacity: 0,
+          duration: 0.6,
+          stagger: 0.06,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: heading,
+            start: "top 86%",
+            once: true
+          }
+        });
+      });
+    }
+  }
+
+  function kirimKontakHomeWA(e) {
+    e.preventDefault();
+    const namaEl = document.getElementById("home-nama-pengirim");
+    const pesanEl = document.getElementById("home-pesan-pengirim");
+    if (!namaEl || !pesanEl) return;
+
+    const nama = namaEl.value.trim();
+    const pesan = pesanEl.value.trim();
+    if (!nama || !pesan) return;
+
+    const teks = `Halo *Coffee & Book*,\nNama: ${nama}\nPesan: ${pesan}`;
+    window.open(
+      "https://wa.me/6285281585181?text=" + encodeURIComponent(teks),
+      "_blank",
+      "noopener,noreferrer"
+    );
+  }
+
+  window.addEventListener("load", () => {
+    renderPromoAndBestSeller();
+    initPromoSlider();
+    initLenisAndGsapReveal();
+  });
+</script>
+</body>
+</html>
