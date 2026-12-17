@@ -6,15 +6,19 @@
 
 :root {
   --brown: #493326;
+  --dark-brown: #3b2417;
   --light-brown: #9b7653;
   --cream: #eee3d3;
+  --bg: #faf7f1;
   --white: #fffdf9;
   --border-sand: #e6dccb;
+  --border-warm: #e6d4c3;
+  --text-muted: #756458;
 }
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
-  background: #faf7f1;
+  font-family: 'Plus Jakarta Sans', Arial, Helvetica, sans-serif;
+  background: var(--bg);
   color: var(--brown);
   line-height: 1.7;
 }
@@ -54,10 +58,11 @@ nav a {
   color: var(--brown);
   font-size: 13px;
   font-weight: bold;
-  transition: 0.3s;
+  transition: color 0.25s ease, background 0.25s ease;
 }
 
-nav a:hover {
+nav a:hover,
+nav a.active-link {
   color: var(--light-brown);
 }
 
@@ -81,7 +86,7 @@ nav a:hover {
 }
 
 .page-title h1 {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
   font-size: 52px;
   color: #4a3023;
   margin: 15px 0;
@@ -101,6 +106,7 @@ nav a:hover {
   font-size: 11px;
   font-weight: bold;
   color: var(--light-brown);
+  text-transform: uppercase;
 }
 
 .section {
@@ -129,7 +135,7 @@ nav a:hover {
   font-size: 14px;
   font-weight: bold;
   cursor: pointer;
-  transition: 0.25s;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
 }
 
 .main-tab:hover,
@@ -157,7 +163,7 @@ nav a:hover {
 }
 
 .menu-intro h2 {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
   font-size: 38px;
   margin: 10px 0;
 }
@@ -167,7 +173,7 @@ nav a:hover {
 }
 
 .sub-panel h3 {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
   font-size: 26px;
   margin: 30px 0 20px;
   color: #4a3023;
@@ -176,12 +182,13 @@ nav a:hover {
 /* GRID PRODUK */
 .products {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 22px;
   margin-top: 20px;
 }
 
 .product-card {
+  min-width: 0;
   background: #fff;
   border: 1px solid var(--border-sand);
   border-radius: 10px;
@@ -189,7 +196,7 @@ nav a:hover {
   padding-bottom: 18px;
   display: flex;
   flex-direction: column;
-  transition: 0.25s;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .product-card:hover {
@@ -202,6 +209,7 @@ nav a:hover {
   height: 190px;
   object-fit: cover;
   display: block;
+  background: #eadfce;
 }
 
 .product-info {
@@ -219,7 +227,7 @@ nav a:hover {
 
 .product-info p {
   font-size: 13px;
-  color: #756458;
+  color: var(--text-muted);
   flex: 1;
 }
 
@@ -241,7 +249,8 @@ nav a:hover {
   cursor: pointer;
   font-size: 12px;
   font-weight: bold;
-  transition: 0.25s;
+  text-align: center;
+  transition: background 0.25s ease, transform 0.2s ease;
 }
 
 .btn:hover {
@@ -319,6 +328,7 @@ textarea {
   margin: 8px 0 12px;
   border: 1px solid #d9c8b5;
   background: #fff;
+  color: var(--brown);
   font-family: inherit;
   border-radius: 5px;
 }
@@ -335,6 +345,85 @@ textarea {
   text-align: center;
   padding: 40px 20px;
   border-radius: 10px;
+}
+
+/* CONTACT & FEEDBACK FORM */
+.contact {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 56px 6% 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.contact-info-card,
+.contact-form-card {
+  width: 100%;
+  background: var(--white);
+  border: 1px solid var(--border-warm);
+  border-radius: 20px;
+  padding: clamp(22px, 4vw, 36px);
+  box-shadow: 0 8px 22px rgba(59, 36, 23, 0.05);
+}
+
+.contact-info-card {
+  background: linear-gradient(135deg, var(--white), #f8efe4);
+}
+
+.contact-info-card h2,
+.contact-form-card h2 {
+  font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  font-size: clamp(30px, 4vw, 38px);
+  color: var(--dark-brown);
+  margin-bottom: 8px;
+}
+
+.contact-lead {
+  font-size: 14px;
+  color: #755d4c;
+  margin-bottom: 20px;
+}
+
+.contact-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+}
+
+.contact-item {
+  padding: 12px 0;
+  border-top: 1px dashed var(--border-warm);
+}
+
+.contact-item:first-of-type {
+  border-top: none;
+  padding-top: 0;
+}
+
+.contact-item h3 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 20px;
+  color: var(--dark-brown);
+  margin-bottom: 2px;
+}
+
+.contact-item p {
+  font-size: 13.5px;
+  color: #755d4c;
+  margin: 0;
+}
+
+.contact-item a {
+  color: #8b5e3c;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.contact-item a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* FOOTER */
@@ -354,7 +443,7 @@ footer p {
 /* RESPONSIVE */
 @media (max-width: 900px) {
   .products {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .cart-section {
@@ -383,11 +472,20 @@ footer p {
   }
 
   .products {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
   }
 
   .product-card img {
     height: 140px;
+  }
+
+  .contact-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-info-card,
+  .contact-form-card {
+    padding: 20px;
   }
 }

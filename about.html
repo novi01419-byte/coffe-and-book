@@ -418,6 +418,104 @@
     word-spacing: 0.01em;
   }
 
+  .brand-values-band {
+    background:
+      radial-gradient(circle at 90% 14%, rgba(198, 141, 99, 0.1), transparent 38%),
+      #f8f1e7;
+    border-top: 1px solid var(--border-sand);
+    border-bottom: 1px solid var(--border-sand);
+  }
+
+  .brand-values-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 22px;
+    align-items: stretch;
+  }
+
+  .brand-value-card {
+    padding: 26px;
+    border: 1px solid var(--border-sand);
+    border-radius: 14px;
+    background: var(--white);
+    box-shadow: 0 8px 22px rgba(73, 51, 38, 0.05);
+  }
+
+  .brand-symbol {
+    display: grid;
+    width: 54px;
+    height: 54px;
+    margin-bottom: 18px;
+    place-items: center;
+    border: 1px solid #dfcbb5;
+    border-radius: 50%;
+    background: var(--cream-soft);
+    font-size: 27px;
+  }
+
+  .brand-value-card h3 {
+    margin-bottom: 10px;
+    color: var(--brown);
+    font-size: 28px;
+  }
+
+  .brand-value-card p {
+    color: var(--muted);
+    font-size: 13.5px;
+  }
+
+  .brand-keywords {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+  }
+
+  .brand-keywords span {
+    padding: 6px 11px;
+    border: 1px solid #e5d2bc;
+    border-radius: 999px;
+    background: var(--cream-soft);
+    color: var(--brown);
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .vision-block {
+    padding-bottom: 20px;
+    border-bottom: 1px dashed var(--border-sand);
+  }
+
+  .mission-block {
+    padding-top: 18px;
+  }
+
+  .brand-value-card .subtitle {
+    margin-bottom: 4px;
+  }
+
+  .mission-list {
+    display: grid;
+    gap: 10px;
+    margin-top: 10px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .mission-list li {
+    position: relative;
+    padding-left: 22px;
+    color: var(--muted);
+    font-size: 13.5px;
+  }
+
+  .mission-list li::before {
+    position: absolute;
+    left: 0;
+    color: var(--accent-warm);
+    content: "✦";
+  }
+
   /* KARTU MENU BEST SELLER (MOTION ONE) */
   .about-cards-grid {
     display: grid;
@@ -520,7 +618,8 @@
 
   @media (max-width: 900px) {
     .about-hero-grid,
-    .web-explain-grid {
+    .web-explain-grid,
+    .brand-values-grid {
       grid-template-columns: 1fr;
     }
 
@@ -583,7 +682,7 @@
 <section class="about-hero">
   <div class="about-hero-grid">
     <div>
-      <h1 class="word-reveal">Tentang Coffe &amp; Book</h1>
+      <h1 class="word-reveal">Tentang Coffee &amp; Book</h1>
       <p class="about-hero-desc">
         Website ini dibuat sebagai katalog digital dan ruang pemesanan praktis untuk konsep kafe &amp; sudut baca <strong>Coffee &amp; Book</strong> di Jatiroto—memadukan kopi, minuman non-kopi, serta dessert manis dan asin dengan cerita hangat di balik setiap sajian.
       </p>
@@ -643,9 +742,57 @@
           Melalui halaman Menu dan Keranjang, pengunjung dapat menelusuri berbagai pilihan kopi, minuman non-kopi, serta dessert manis dan asin, lalu menyusun pesanan dengan cepat tanpa ribet.
         </p>
         <p>
-          Halaman About Us ini hadir untuk menceritakan maksud pembuatan website, nuansa warna krem dan cokelat kopi yang dipakai, serta menu-menu favorit yang paling sering dipilih pengunjung.
+          Halaman About Us ini mengenalkan konsep website, makna logo, visi dan misi Coffee &amp; Book, serta nuansa dan menu favorit kami.
         </p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAKNA LOGO, VISI & MISI -->
+<section class="brand-values-band js-about-panel" id="brand-values">
+  <div class="section">
+    <div class="section-header-row">
+      <div>
+        <p class="subtitle">IDENTITAS &amp; ARAH KAMI</p>
+        <h2 class="word-reveal">Makna Logo, <i>Visi &amp; Misi</i></h2>
+      </div>
+    </div>
+
+    <div class="brand-values-grid">
+      <article class="brand-value-card">
+        <div class="brand-symbol" aria-hidden="true">☕</div>
+        <p class="subtitle">MAKNA LOGO</p>
+        <h3>Coffee <i>&amp; Book</i></h3>
+        <p>
+          Ikon cangkir melambangkan kehangatan dan keramahan secangkir kopi yang menemani waktu santai. Buku mewakili ruang untuk membaca, belajar, dan menemukan cerita baru. Kata “&amp;” menyatukan keduanya: sebuah tempat sederhana untuk menikmati kopi sekaligus memperkaya pikiran dan berbagi cerita.
+        </p>
+        <div class="brand-keywords" aria-label="Nilai yang diwakili logo">
+          <span>Kehangatan</span>
+          <span>Ruang Baca</span>
+          <span>Kebersamaan</span>
+        </div>
+      </article>
+
+      <article class="brand-value-card">
+        <div class="vision-block">
+          <p class="subtitle">VISI</p>
+          <h3>Ruang singgah yang bermakna</h3>
+          <p>
+            Menjadi ruang singgah yang hangat di Jatiroto, tempat kopi, bacaan, dan pertemuan sederhana menghadirkan pengalaman yang nyaman dan berkesan bagi setiap pengunjung.
+          </p>
+        </div>
+        <div class="mission-block">
+          <p class="subtitle">MISI</p>
+          <h3>Hal yang kami upayakan</h3>
+          <ul class="mission-list">
+            <li>Menyajikan kopi, minuman, dan camilan dengan kualitas serta pelayanan yang konsisten.</li>
+            <li>Menciptakan suasana nyaman untuk membaca, belajar, maupun berbincang santai.</li>
+            <li>Merawat koleksi buku yang beragam agar mudah dinikmati oleh pengunjung.</li>
+            <li>Mendengarkan masukan dan terus meningkatkan pengalaman setiap tamu.</li>
+          </ul>
+        </div>
+      </article>
     </div>
   </div>
 </section>

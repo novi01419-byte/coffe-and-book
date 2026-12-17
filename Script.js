@@ -142,22 +142,28 @@ function getAllMenuItems() {
 
 function getCart() {
   try {
-    return JSON.parse(localStorage.getItem(CART_KEY)) || [];
+    const raw = localStorage.getItem(CART_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
   } catch (err) {
     return [];
   }
 }
 
 function saveCart(cart) {
-  localStorage.setItem(CART_KEY, JSON.stringify(cart));
+  try {
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+  } catch (err) {
+    // Abaikan jika penyimpanan browser dibatasi
+  }
   updateCartBadge();
 }
 
 function updateCartBadge() {
   const cart = getCart();
-  const totalQty = cart.reduce((total, item) => total + Number(item.qty || 0), 0);
+  const totalQty = cart.reduce((total, item) => total + Number(item && item.qty ? item.qty : 0), 0);
   document.querySelectorAll(".cart-count").forEach((badge) => {
-    badge.textContent = totalQty;
+    badge.textContent = String(totalQty);
   });
 }
 
@@ -215,6 +221,7 @@ function initMenuTabs() {
   document.querySelectorAll(".main-tab").forEach((mainBtn) => {
     mainBtn.addEventListener("click", function () {
       const targetMainId = this.dataset.main;
+      if (!targetMainId) return;
 
       document.querySelectorAll(".main-tab").forEach((btn) => btn.classList.remove("active"));
       document.querySelectorAll(".main-panel").forEach((panel) => panel.classList.remove("active"));
@@ -231,8 +238,9 @@ function initMenuTabs() {
     tabGroup.querySelectorAll(".sub-tab").forEach((subBtn) => {
       subBtn.addEventListener("click", function () {
         const targetSubId = this.dataset.target;
-        const mainPanel = tabGroup.closest(".main-panel");
+        if (!targetSubId) return;
 
+        const mainPanel = tabGroup.closest(".main-panel");
         tabGroup.querySelectorAll(".sub-tab").forEach((btn) => btn.classList.remove("active"));
         if (mainPanel) {
           mainPanel.querySelectorAll(".sub-panel").forEach((panel) => panel.classList.remove("active"));
@@ -288,7 +296,7 @@ function renderCartPage() {
   let subtotal = 0;
   cartContainer.innerHTML = cart
     .map((item) => {
-      const totalItem = item.price * item.qty;
+      const totalItem = Number(item.price || 0) * Number(item.qty || 0);
       subtotal += totalItem;
       return `
         <div class="cart-item">
@@ -327,7 +335,7 @@ function checkout() {
 
   let subtotal = 0;
   const itemLines = cart.map((item, i) => {
-    const lineTotal = item.price * item.qty;
+    const lineTotal = Number(item.price || 0) * Number(item.qty || 0);
     subtotal += lineTotal;
     return `${i + 1}. ${item.name} (${item.qty}x) - ${formatRupiah(lineTotal)}`;
   });

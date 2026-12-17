@@ -9,69 +9,45 @@
 <title>Contact Us — Coffee &amp; Book</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
-  body > header {
-    background-color: #3b2417;
-    color: #ffffff;
-    padding: 18px 6%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  header {
+    background: #3b2417;
+    color: #fff;
     border-bottom: 1px solid rgba(200, 157, 84, 0.3);
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.14);
-    position: sticky;
-    top: 0;
-    z-index: 100;
   }
 
-  body > header .logo {
-    color: #ffffff;
+  .logo {
+    color: #fff;
     font-family: 'Cormorant Garamond', Georgia, serif;
     font-size: 25px;
-    font-weight: 700;
-    text-decoration: none;
     letter-spacing: -0.005em;
     word-spacing: 0.01em;
   }
 
-  body > header .logo span {
+  .logo span {
     color: #f4d3a1;
     font-style: italic;
   }
 
-  body > header nav {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    flex-wrap: wrap;
-  }
-
-  body > header nav a {
+  nav a {
     color: rgba(255, 255, 255, 0.92);
-    text-decoration: none;
-    font-size: 13.5px;
-    font-weight: 600;
-    transition: color 0.2s ease;
   }
 
-  body > header nav a:hover,
-  body > header nav a.active-link {
+  nav a:hover,
+  nav a.active-link {
     color: #f4d3a1;
   }
 
-  body > header .cart-link {
-    background-color: #563a2b;
-    color: #ffffff;
-    padding: 9px 15px;
-    border-radius: 25px;
-    border: 1px solid rgba(200, 157, 84, 0.45);
+  .cart-link {
+    background: #563a2b;
+    color: #fff;
   }
 
-  body > header .cart-link:hover {
-    background-color: #8e674b;
-    color: #ffffff;
+  .cart-link:hover {
+    background: #8e674b;
+    color: #fff;
   }
 
   .page-title h1 {
@@ -81,28 +57,33 @@
   }
 
   .contact {
-    max-width: 1180px;
+    max-width: 900px;
     margin: 0 auto;
     padding: 56px 6% 72px;
-    display: grid;
-    grid-template-columns: 0.95fr 1.25fr;
-    gap: 32px;
-    align-items: start;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-items: stretch;
   }
 
   .contact-info-card,
   .contact-form-card {
+    width: 100%;
     background: #fffdfb;
     border: 1px solid #e6d4c3;
-    border-radius: 14px;
-    padding: 28px;
+    border-radius: 20px;
+    padding: clamp(22px, 4vw, 36px);
     box-shadow: 0 8px 22px rgba(59, 36, 23, 0.05);
+  }
+
+  .contact-info-card {
+    background: linear-gradient(135deg, #fffdfb, #f8efe4);
   }
 
   .contact-info-card h2,
   .contact-form-card h2 {
     font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: 32px;
+    font-size: clamp(30px, 4vw, 38px);
     color: #3b2417;
     margin-bottom: 8px;
     letter-spacing: -0.01em;
@@ -113,6 +94,12 @@
     font-size: 14px;
     color: #755d4c;
     margin-bottom: 20px;
+  }
+
+  .contact-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 24px;
   }
 
   .contact-item {
@@ -149,6 +136,45 @@
     text-underline-offset: 3px;
   }
 
+  .contact-form-card .form-intro {
+    margin-bottom: 22px;
+  }
+
+  .contact-form-card .form-step {
+    margin: 22px 0 10px;
+    color: #493326;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .topic-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 0 0 16px;
+  }
+
+  .topic-chip {
+    padding: 9px 13px;
+    border: 1px solid #d9c8b5;
+    border-radius: 999px;
+    background: #fffaf4;
+    color: #593c2d;
+    cursor: pointer;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .topic-chip:hover,
+  .topic-chip[aria-pressed="true"],
+  .topic-chip.active {
+    border-color: #493326;
+    background: #493326;
+    color: #fff;
+  }
+
   .contact-form-card label {
     display: block;
     font-size: 12.5px;
@@ -163,16 +189,134 @@
     gap: 14px;
   }
 
+  .contact-form-card input,
+  .contact-form-card select,
   .contact-form-card textarea {
-    min-height: 120px;
+    margin: 7px 0 15px;
+    border-radius: 10px;
+    border-color: #dfd0c0;
+    color: #493326;
+    font-size: 14px;
+  }
+
+  .contact-form-card input:focus,
+  .contact-form-card select:focus,
+  .contact-form-card textarea:focus {
+    outline: 3px solid rgba(139, 94, 60, 0.16);
+    border-color: #8b5e3c;
+  }
+
+  .contact-form-card textarea {
+    min-height: 150px;
     resize: vertical;
+  }
+
+  .upload-area {
+    position: relative;
+    padding: 22px;
+    border: 1px dashed #bda58e;
+    border-radius: 14px;
+    background: #fffaf4;
+    text-align: center;
+  }
+
+  .upload-area.is-dragging {
+    border-color: #493326;
+    background: #f4e9dc;
+  }
+
+  .upload-area p {
+    margin: 0 0 12px;
+    color: #755d4c;
+    font-size: 13px;
+  }
+
+  .upload-area .btn,
+  .remove-image {
+    border-radius: 999px;
+  }
+
+  .upload-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+
+  .upload-input:focus + .upload-label {
+    outline: 3px solid rgba(139, 94, 60, 0.3);
+    outline-offset: 3px;
+  }
+
+  .upload-label {
+    display: inline-block;
+    margin: 0;
+  }
+
+  .image-preview {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+    padding: 10px;
+    border: 1px solid #e6d4c3;
+    border-radius: 12px;
+    text-align: left;
+  }
+
+  .image-preview[hidden] {
+    display: none;
+  }
+
+  .image-preview img {
+    width: 58px;
+    height: 58px;
+    border-radius: 8px;
+    object-fit: cover;
+  }
+
+  .image-preview-name {
+    flex: 1;
+    overflow-wrap: anywhere;
+    color: #493326;
+    font-size: 13px;
+  }
+
+  .remove-image {
+    padding: 7px 10px;
+    border: 1px solid #d9c8b5;
+    background: #fff;
+    color: #493326;
+    cursor: pointer;
+    font: inherit;
+    font-size: 12px;
+  }
+
+  .upload-reminder {
+    margin: 10px 0 18px;
+    color: #755d4c;
+    font-size: 12px;
+  }
+
+  .contact-form-card .submit-feedback {
+    width: 100%;
+    padding: 14px 18px;
+    border-radius: 999px;
+    font-size: 14px;
   }
 
   .form-status {
     margin-top: 12px;
     font-size: 13px;
-    color: #493326;
     min-height: 20px;
+    color: #493326;
+  }
+
+  .form-status[data-state="error"] {
+    color: #a33b2f;
   }
 
   footer {
@@ -186,23 +330,8 @@
     word-spacing: 0.01em;
   }
 
-  @media (max-width: 900px) {
-    .contact {
-      grid-template-columns: 1fr;
-    }
-  }
-
   @media (max-width: 600px) {
-    body > header {
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    body > header nav {
-      justify-content: center;
-      gap: 12px;
-    }
-
+    .contact-info-grid,
     .form-row-2 {
       grid-template-columns: 1fr;
       gap: 0;
@@ -211,6 +340,10 @@
     .contact-info-card,
     .contact-form-card {
       padding: 20px;
+    }
+
+    .topic-chip {
+      font-size: 11px;
     }
   }
 </style>
@@ -230,9 +363,9 @@
 </header>
 
 <section class="page-title">
-  <p class="subtitle">HUBUNGI KAMI</p>
+  <p class="subtitle">KAMI SENANG MENDENGARMU</p>
   <h1>Contact <i>Us</i></h1>
-  <p>Punya pertanyaan menu, reservasi meja baca, kritik, atau saran? Kirim pesanmu di sini.</p>
+  <p>Bagikan pengalaman dan ide agar Coffee and Book selalu jadi ruang nyaman untukmu.</p>
 </section>
 
 <section class="contact">
@@ -240,24 +373,26 @@
     <h2>Let's Talk!</h2>
     <p class="contact-lead">Tim kami siap membantu kebutuhan pesanan maupun kunjunganmu.</p>
 
-    <div class="contact-item">
-      <h3>WhatsApp</h3>
-      <p><a href="https://wa.me/6285281585181" target="_blank" rel="noopener noreferrer">0852-8158-5181</a></p>
-    </div>
+    <div class="contact-info-grid">
+      <div class="contact-item">
+        <h3>WhatsApp</h3>
+        <p><a href="https://wa.me/6285281585181" target="_blank" rel="noopener noreferrer">0852-8158-5181</a></p>
+      </div>
 
-    <div class="contact-item">
-      <h3>Instagram</h3>
-      <p><a href="https://www.instagram.com/coffeeandbook.id/" target="_blank" rel="noopener noreferrer">@coffeeandbook.id</a></p>
-    </div>
+      <div class="contact-item">
+        <h3>Instagram</h3>
+        <p><a href="https://www.instagram.com/coffeeandbook.id/" target="_blank" rel="noopener noreferrer">@coffeeandbook.id</a></p>
+      </div>
 
-    <div class="contact-item">
-      <h3>Jam Operasional</h3>
-      <p>Senin – Minggu • 08.00 – 22.00 WIB</p>
-    </div>
+      <div class="contact-item">
+        <h3>Jam Operasional</h3>
+        <p>Senin – Minggu • 08.00 – 22.00 WIB</p>
+      </div>
 
-    <div class="contact-item">
-      <h3>Lokasi</h3>
-      <p>Jl. Kenangan Senja No. 12, Jatiroto</p>
+      <div class="contact-item">
+        <h3>Lokasi</h3>
+        <p>Jl. Kenangan Senja No. 12, Jatiroto</p>
+      </div>
     </div>
 
     <div style="margin-top: 18px;">
@@ -268,32 +403,71 @@
   </aside>
 
   <form class="contact-form-card" id="feedback-form">
-    <h2>Kirim Pesan</h2>
-    <p class="contact-lead">Isi formulir di bawah ini, lalu pesan akan diteruskan ke WhatsApp kami.</p>
+    <h2>Kritik &amp; Saran — Coffee and Book</h2>
+    <p class="contact-lead form-intro">Punya masukan agar sudut baca dan racikan kami makin nyaman? Silakan pilih topik dan pihak yang ingin Anda kritisi.</p>
+
+    <p class="form-step">1. Mau mengkritik apa?</p>
+    <div class="topic-chips" role="group" aria-label="Pilihan cepat topik kritik">
+      <button class="topic-chip" type="button" data-topic="Rasa &amp; Penyajian Minuman" aria-pressed="false">Rasa &amp; Penyajian Minuman</button>
+      <button class="topic-chip" type="button" data-topic="Camilan" aria-pressed="false">Camilan</button>
+      <button class="topic-chip" type="button" data-topic="Koleksi &amp; Kondisi Buku" aria-pressed="false">Koleksi &amp; Kondisi Buku</button>
+      <button class="topic-chip" type="button" data-topic="Suasana &amp; Kenyamanan Ruang" aria-pressed="false">Suasana &amp; Kenyamanan Ruang</button>
+      <button class="topic-chip" type="button" data-topic="Pelayanan &amp; Kecepatan" aria-pressed="false">Pelayanan &amp; Kecepatan</button>
+      <button class="topic-chip" type="button" data-topic="Website &amp; Pemesanan" aria-pressed="false">Website &amp; Pemesanan</button>
+    </div>
+
+    <label for="feedback-topic">Topik Kritik</label>
+    <select id="feedback-topic" required>
+      <option value="" selected disabled>Pilih topik kritik</option>
+      <option>Rasa &amp; Penyajian Minuman</option>
+      <option>Camilan</option>
+      <option>Koleksi &amp; Kondisi Buku</option>
+      <option>Suasana &amp; Kenyamanan Ruang</option>
+      <option>Pelayanan &amp; Kecepatan</option>
+      <option>Website &amp; Pemesanan</option>
+    </select>
+
+    <label for="feedback-target">Siapa yang ingin dikritik?</label>
+    <select id="feedback-target" required>
+      <option value="" selected disabled>Pilih pihak yang dituju</option>
+      <option>Barista</option>
+      <option>Tim Dapur / Pastry</option>
+      <option>Petugas / Kurator Buku</option>
+      <option>Staf Kasir &amp; Layanan Tamu</option>
+      <option>Manajemen / Pengelola Kafe</option>
+      <option>Tim Website / Admin</option>
+    </select>
 
     <div class="form-row-2">
       <div>
-        <label for="feedback-name">Nama Lengkap</label>
-        <input type="text" id="feedback-name" placeholder="Nama kamu" required>
+        <label for="feedback-name">Nama Anda (Opsional)</label>
+        <input type="text" id="feedback-name" placeholder="Boleh dikosongkan / Anonim">
       </div>
       <div>
-        <label for="feedback-email">Email (Opsional)</label>
-        <input type="email" id="feedback-email" placeholder="nama@email.com">
+        <label for="feedback-contact">No. WhatsApp / Email (Jika ingin direspons)</label>
+        <input type="text" id="feedback-contact" placeholder="Contoh: 0812xxxx atau email@contoh.com">
       </div>
     </div>
 
-    <label for="feedback-type">Topik Pesan</label>
-    <select id="feedback-type">
-      <option value="Pertanyaan">Pertanyaan</option>
-      <option value="Saran">Saran</option>
-      <option value="Kritik">Kritik</option>
-      <option value="Apresiasi">Apresiasi</option>
-    </select>
+    <label for="feedback-message">Isi Kritik &amp; Harapan Perbaikan</label>
+    <textarea id="feedback-message" placeholder="Tuliskan detail kritik Anda secara jelas (misalnya: menu, waktu kunjungan, atau bagian yang perlu diperbaiki)..." required></textarea>
 
-    <label for="feedback-message">Pesan</label>
-    <textarea id="feedback-message" placeholder="Tuliskan pesan atau pertanyaanmu..." required></textarea>
+    <label for="feedback-image">Bukti Kritik (Opsional — Unggah Gambar)</label>
+    <div class="upload-area" id="upload-area">
+      <p>Seret gambar ke sini atau pilih dari perangkat Anda (JPG / PNG, maks. 5MB).</p>
+      <input class="upload-input" type="file" id="feedback-image" accept="image/jpeg,image/png">
+      <label class="upload-label" for="feedback-image">
+        <span class="btn">Pilih Gambar</span>
+      </label>
+      <div class="image-preview" id="image-preview" hidden>
+        <img id="image-preview-img" alt="Pratinjau gambar bukti kritik">
+        <span class="image-preview-name" id="image-preview-name"></span>
+        <button class="remove-image" type="button" id="remove-image">Hapus</button>
+      </div>
+    </div>
+    <p class="upload-reminder">Setelah WhatsApp terbuka, lampirkan gambar bukti langsung di chat. Gambar tidak terkirim otomatis dari formulir ini.</p>
 
-    <button class="btn" type="submit" style="width: 100%;">Kirim Pesan via WhatsApp</button>
+    <button class="btn submit-feedback" type="submit">Kirim ke WhatsApp</button>
     <p class="form-status" id="feedback-status" role="status" aria-live="polite"></p>
   </form>
 </section>
@@ -333,33 +507,134 @@
   document.addEventListener("DOMContentLoaded", () => {
     const form = document.getElementById("feedback-form");
     const statusEl = document.getElementById("feedback-status");
-    if (!form) return;
+    const topicSelect = document.getElementById("feedback-topic");
+    const topicChips = document.querySelectorAll(".topic-chip");
+    const imageInput = document.getElementById("feedback-image");
+    const uploadArea = document.getElementById("upload-area");
+    const preview = document.getElementById("image-preview");
+    const previewImage = document.getElementById("image-preview-img");
+    const previewName = document.getElementById("image-preview-name");
+    const removeImageButton = document.getElementById("remove-image");
+    let previewUrl = "";
+
+    if (!form || !topicSelect || !imageInput || !uploadArea || !preview || !previewImage || !previewName) return;
+
+    const setStatus = (message, isError) => {
+      if (!statusEl) return;
+      statusEl.textContent = message;
+      statusEl.dataset.state = isError ? "error" : "success";
+    };
+
+    const syncTopicChips = () => {
+      topicChips.forEach((chip) => {
+        const isSelected = chip.dataset.topic === topicSelect.value;
+        chip.classList.toggle("active", isSelected);
+        chip.setAttribute("aria-pressed", String(isSelected));
+      });
+    };
+
+    const clearImage = () => {
+      if (previewUrl) {
+        URL.revokeObjectURL(previewUrl);
+        previewUrl = "";
+      }
+      imageInput.value = "";
+      previewImage.removeAttribute("src");
+      previewName.textContent = "";
+      preview.hidden = true;
+    };
+
+    const showImage = (file) => {
+      if (!file) {
+        clearImage();
+        return;
+      }
+
+      const isSupportedType = ["image/jpeg", "image/png"].includes(file.type);
+      if (!isSupportedType) {
+        clearImage();
+        setStatus("Format gambar harus JPG atau PNG.", true);
+        return;
+      }
+      if (file.size > 5 * 1024 * 1024) {
+        clearImage();
+        setStatus("Ukuran gambar melebihi batas 5MB.", true);
+        return;
+      }
+
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      previewUrl = URL.createObjectURL(file);
+      previewImage.src = previewUrl;
+      previewName.textContent = `${file.name} (${(file.size / (1024 * 1024)).toFixed(2)} MB)`;
+      preview.hidden = false;
+      setStatus("", false);
+    };
+
+    topicChips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        topicSelect.value = chip.dataset.topic || "";
+        syncTopicChips();
+      });
+    });
+    topicSelect.addEventListener("change", syncTopicChips);
+
+    imageInput.addEventListener("change", () => {
+      showImage(imageInput.files && imageInput.files[0]);
+    });
+    if (removeImageButton) {
+      removeImageButton.addEventListener("click", clearImage);
+    }
+    ["dragenter", "dragover"].forEach((eventName) => {
+      uploadArea.addEventListener(eventName, (event) => {
+        event.preventDefault();
+        uploadArea.classList.add("is-dragging");
+      });
+    });
+    ["dragleave", "drop"].forEach((eventName) => {
+      uploadArea.addEventListener(eventName, (event) => {
+        event.preventDefault();
+        uploadArea.classList.remove("is-dragging");
+      });
+    });
+    uploadArea.addEventListener("drop", (event) => {
+      const file = event.dataTransfer && event.dataTransfer.files[0];
+      if (!file) return;
+      const transfer = new DataTransfer();
+      transfer.items.add(file);
+      imageInput.files = transfer.files;
+      showImage(file);
+    });
 
     form.addEventListener("submit", (e) => {
       e.preventDefault();
 
-      const name = document.getElementById("feedback-name")?.value.trim() || "-";
-      const email = document.getElementById("feedback-email")?.value.trim() || "-";
-      const topic = document.getElementById("feedback-type")?.value || "Pesan";
-      const message = document.getElementById("feedback-message")?.value.trim() || "";
+      const name = document.getElementById("feedback-name").value.trim() || "Anonim";
+      const contact = document.getElementById("feedback-contact").value.trim() || "Tidak dicantumkan";
+      const topic = topicSelect.value;
+      const target = document.getElementById("feedback-target").value;
+      const message = document.getElementById("feedback-message").value.trim();
+      const image = imageInput.files && imageInput.files[0];
+      if (!topic || !target || !message) return;
 
-      if (!message) return;
-
-      const phone = typeof WHATSAPP_NUMBER === "string" && WHATSAPP_NUMBER ? WHATSAPP_NUMBER : "6285281585181";
+      const waNumber = typeof WHATSAPP_NUMBER === "string" && WHATSAPP_NUMBER ? WHATSAPP_NUMBER : "6285281585181";
       const text = [
-        `Halo *Coffee & Book*, ada pesan baru (${topic}):`,
+        "Halo Coffee and Book, saya ingin menyampaikan kritik dan saran.",
+        "",
+        `Topik kritik: ${topic}`,
+        `Pihak yang dituju: ${target}`,
         `Nama: ${name}`,
-        `Email: ${email}`,
-        `Pesan: ${message}`
-      ].join("\n");
+        `Kontak untuk respons: ${contact}`,
+        "",
+        "Isi kritik & harapan perbaikan:",
+        message,
+        "",
+        `Bukti gambar: ${image ? image.name : "Tidak ada lampiran"}`,
+        image ? "Saya akan melampirkan gambar bukti langsung di chat WhatsApp." : ""
+      ].filter(Boolean).join("\n");
 
-      const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+      const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`;
       window.open(waUrl, "_blank", "noopener,noreferrer");
-
-      if (statusEl) {
-        statusEl.textContent = "Pesan siap dikirim ke WhatsApp.";
-      }
-      form.reset();
+      setStatus("Pesan disiapkan untuk WhatsApp. Jika tab tidak terbuka, izinkan pop-up browser. Lampirkan gambar bukti langsung di chat.", false);
     });
   });
 </script>
